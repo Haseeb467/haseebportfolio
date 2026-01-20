@@ -39,11 +39,11 @@ const items = [
   {
     id: 4,
     color: "from-emerald-900 to-teal-900",
-    title: "Spotify Music App",
+    title: "AI Voice Agent",
     desc: "A music streaming application replica with Spotify Web API integration. Includes playlist management, music search, real-time playback controls, and personalized recommendations.",
-    img: "https://images.pexels.com/photos/18540208/pexels-photo-18540208/free-photo-of-wood-landscape-water-hill.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    link: "https://lama.dev",
-    tech: ["React", "Spotify API", "Tailwind", "Context API"],
+    img: "/ai-voice-agent.png",
+    link: "#",
+    tech: ["Next.js", "TypeScript", "OpenAI API", "Twilio API", "Bland Ai", "MongoDB"],
   },
 ];
 
@@ -212,7 +212,7 @@ const ProjectCard = ({ item, index }) => {
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
             </div>
             <motion.div
-              className="absolute -top-2 -right-2 w-6 h-6 sm:w-8 sm:h-8 bg-white/20 rounded-full backdrop-blur-sm"
+              className="absolute -top-2 -right-2 w-6 x`h-6 sm:w-8 sm:h-8 bg-white/20 rounded-full backdrop-blur-sm"
               animate={{ y: [0, -10, 0], opacity: [0.5, 1, 0.5] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             />

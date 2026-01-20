@@ -1,21 +1,15 @@
 "use client";
+
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { ConfettiButton } from "@/components/lightswind/confetti-button";
 
 const ContactPage = () => {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [focusedField, setFocusedField] = useState(null);
-  const form = useRef();
-  const textRef = useRef();
   const formRef = useRef();
-  const isTextInView = useInView(textRef, { once: true });
-  const isFormInView = useInView(formRef, { once: true });
-
-  const firstLine = "Let's";
-  const secondLine = "Connect";
+  const titleRef = useRef();
+  const isTitleInView = useInView(titleRef, { once: true });
 
   const sendEmail = async (e) => {
     e.preventDefault();
@@ -23,7 +17,7 @@ const ContactPage = () => {
     setSuccess(false);
     setIsLoading(true);
 
-    const formData = new FormData(form.current);
+    const formData = new FormData(formRef.current);
     const data = {
       name: formData.get("user_name"),
       email: formData.get("user_email"),
@@ -41,7 +35,7 @@ const ContactPage = () => {
       const result = await res.json();
       if (res.ok) {
         setSuccess(true);
-        form.current.reset();
+        formRef.current.reset();
       } else {
         setError(result.message || "Failed to send message");
       }
@@ -53,375 +47,151 @@ const ContactPage = () => {
     }
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.6, ease: "easeOut" }
-    }
-  };
-
-  // Popup animation variants
-  const popupVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.3, ease: "easeOut" }
-    },
-    exit: { opacity: 0, scale: 0.8, transition: { duration: 0.2 } }
-  };
-
-  const handleClosePopup = () => {
-    setSuccess(false);
-  };
-
   return (
-    <motion.div
-      className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100"
-      initial={{ y: "-200vh" }}
-      animate={{ y: "0%" }}
-      transition={{ duration: 1 }}
-    >
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          className="absolute top-20 left-20 w-72 h-72 bg-purple-200/30 rounded-full blur-3xl"
-          animate={{
-            x: [0, 50, 0],
-            y: [0, 30, 0],
-            scale: [1, 1.1, 1]
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        />
-        <motion.div
-          className="absolute bottom-20 right-20 w-96 h-96 bg-blue-200/20 rounded-full blur-3xl"
-          animate={{
-            x: [0, -30, 0],
-            y: [0, -40, 0],
-            scale: [1, 0.9, 1]
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2
-          }}
-        />
-      </div>
+    <div className="bg-brutalist-white min-h-screen pt-40 pb-24 selection:bg-brutalist-yellow">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-24 items-start">
 
-      <div className="relative z-10 min-h-screen flex flex-col gap-12 lg:flex-row px-4 sm:px-8 md:px-12 lg:px-5 xl:px-28 py-8">
-        <div className="h-1/2 lg:h-full lg:w-1/2 flex flex-col items-center pt-10 justify-center relative">
+        {/* LEFT CONTENT */}
+        <div className="lg:col-span-5 flex flex-col gap-12">
           <motion.div
-            ref={textRef}
-            className="text-center"
-            initial={{ opacity: 0, x: -100 }}
-            animate={isTextInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
-            transition={{ duration: 1, ease: "easeOut" }}
+            ref={titleRef}
+            initial={{ x: -100, opacity: 0 }}
+            animate={isTitleInView ? { x: 0, opacity: 1 } : {}}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col gap-4"
           >
-            <motion.div className="mb-8">
-              <div className="block">
-                {firstLine.split("").map((letter, index) => (
-                  <motion.span
-                    key={`first-${index}`}
-                    className="text-6xl md:text-7xl lg:text-8xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent inline-block"
-                    initial={{ opacity: 0, y: 50, rotateX: -90 }}
-                    animate={isTextInView ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 50, rotateX: -90 }}
-                    transition={{
-                      duration: 0.8,
-                      delay: index * 0.1,
-                      ease: "easeOut"
-                    }}
-                    whileHover={{ scale: 1.1, color: "#ec4899", transition: { duration: 0.2 } }}
-                  >
-                    {letter === " " ? "\u00A0" : letter}
-                  </motion.span>
-                ))}
-              </div>
-              <div className="block">
-                {secondLine.split("").map((letter, index) => (
-                  <motion.span
-                    key={`second-${index}`}
-                    className="text-6xl md:text-7xl lg:text-8xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent inline-block"
-                    initial={{ opacity: 0, y: 50, rotateX: -90 }}
-                    animate={isTextInView ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 50, rotateX: -90 }}
-                    transition={{
-                      duration: 0.8,
-                      delay: (firstLine.length * 0.1) + (index * 0.1),
-                      ease: "easeOut"
-                    }}
-                    whileHover={{ scale: 1.1, color: "#8b5cf6", transition: { duration: 0.2 } }}
-                  >
-                    {letter === " " ? "\u00A0" : letter}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
-            <motion.div
-              className="text-6xl mb-8"
-              animate={{
-                rotate: [0, 10, -10, 0],
-                scale: [1, 1.1, 1, 1.05, 1]
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            >
-              👋
-            </motion.div>
-            <motion.p
-              className="text-gray-600 text-xl md:text-2xl font-light mb-8 max-w-md"
-              initial={{ opacity: 0, y: 30 }}
-              animate={isTextInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-            >
-              Ready to bring your ideas to life? Let&apos;s start a conversation!
-            </motion.p>
-            <motion.div
-              className="space-y-4"
-              variants={containerVariants}
-              initial="hidden"
-              animate={isTextInView ? "visible" : "hidden"}
-            >
-              <motion.div 
-                variants={itemVariants}
-                className="flex items-center justify-center gap-3 bg-white/70 backdrop-blur-sm rounded-2xl p-4 shadow-lg border border-white/50"
-                whileHover={{ scale: 1.05, y: -2 }}
-              >
-                <span className="text-2xl">📧</span>
-                <span className="text-gray-700 font-medium">haseebdev786@gmail.com</span>
-              </motion.div>
-              <motion.div 
-                variants={itemVariants}
-                className="flex items-center justify-center gap-3 bg-white/70 backdrop-blur-sm rounded-2xl p-4 shadow-lg border border-white/50"
-                whileHover={{ scale: 1.05, y: -2 }}
-              >
-                <span className="text-2xl">🌍</span>
-                <span className="text-gray-700 font-medium">Available Worldwide</span>
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        </div>
-        <motion.div
-          ref={formRef}
-          className="h-1/2 lg:h-full lg:w-1/2 flex items-center justify-center p-4"
-          initial={{ opacity: 0, x: 100 }}
-          animate={isFormInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 100 }}
-          transition={{ duration: 1, delay: 0.3 }}
-        >
-          <motion.form
-            onSubmit={sendEmail}
-            ref={form}
-            className="w-full max-w-2xl bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/50 p-8 md:p-12 relative overflow-hidden"
-            whileHover={{ boxShadow: "0 25px 50px rgba(0,0,0,0.1)" }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-purple-50/50 to-blue-50/50 rounded-3xl"></div>
-            <motion.div
-              className="relative z-10"
-              variants={containerVariants}
-              initial="hidden"
-              animate={isFormInView ? "visible" : "hidden"}
-            >
-              <motion.div variants={itemVariants} className="text-center mb-8">
-                <h3 className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent mb-2">
-                  Send a Message
-                </h3>
-                <p className="text-gray-600">I&apos;d love to hear from you!</p>
-              </motion.div>
-              <div className="space-y-6">
-                <motion.div variants={itemVariants}>
-                  <label className="block text-gray-700 font-medium mb-2">
-                    Your Name
-                  </label>
-                  <motion.input
-                    type="text"
-                    name="user_name"
-                    className="w-full px-4 py-4 bg-white/70 border-2 border-gray-200 rounded-2xl focus:border-purple-500 focus:ring-4 focus:ring-purple-500/20 outline-none transition-all duration-300 text-gray-800"
-                    placeholder="Enter your full name"
-                    onFocus={() => setFocusedField('name')}
-                    onBlur={() => setFocusedField(null)}
-                    whileFocus={{ scale: 1.02 }}
-                    required
-                  />
-                </motion.div>
-                <motion.div variants={itemVariants}>
-                  <label className="block text-gray-700 font-medium mb-2">
-                    Email Address
-                  </label>
-                  <motion.input
-                    type="email"
-                    name="user_email"
-                    className="w-full px-4 py-4 bg-white/70 border-2 border-gray-200 rounded-2xl focus:border-purple-500 focus:ring-4 focus:ring-purple-500/20 outline-none transition-all duration-300 text-gray-800"
-                    placeholder="your.email@example.com"
-                    onFocus={() => setFocusedField('email')}
-                    onBlur={() => setFocusedField(null)}
-                    whileFocus={{ scale: 1.02 }}
-                    required
-                  />
-                </motion.div>
-                <motion.div variants={itemVariants}>
-                  <label className="block text-gray-700 font-medium mb-2">
-                    Subject
-                  </label>
-                  <motion.input
-                    type="text"
-                    name="subject"
-                    className="w-full px-4 py-4 bg-white/70 border-2 border-gray-200 rounded-2xl focus:border-purple-500 focus:ring-4 focus:ring-purple-500/20 outline-none transition-all duration-300 text-gray-800"
-                    placeholder="What's this about?"
-                    onFocus={() => setFocusedField('subject')}
-                    onBlur={() => setFocusedField(null)}
-                    whileFocus={{ scale: 1.02 }}
-                    required
-                  />
-                </motion.div>
-                <motion.div variants={itemVariants}>
-                  <label className="block text-gray-700 font-medium mb-2">
-                    Message
-                  </label>
-                  <motion.textarea
-                    rows={5}
-                    name="user_message"
-                    className="w-full px-4 py-4 bg-white/70 border-2 border-gray-200 rounded-2xl focus:border-purple-500 focus:ring-4 focus:ring-purple-500/20 outline-none transition-all duration-300 resize-none text-gray-800"
-                    placeholder="Tell me about your project, ideas, or just say hello!"
-                    onFocus={() => setFocusedField('message')}
-                    onBlur={() => setFocusedField(null)}
-                    whileFocus={{ scale: 1.02 }}
-                    required
-                  />
-                </motion.div>
-                <motion.div variants={itemVariants} className="pt-4">
-                  <ConfettiButton
-                    type="submit"
-                    disabled={isLoading}
-                    confettiOptions={{
-                      particleCount: 120,
-                      spread: 80,
-                      origin: { y: 0.6 }
-                    }}
-                    className="w-full py-4 px-8 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold rounded-2xl shadow-lg disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden group"
-                  >
-                    <span className="relative z-10 flex items-center justify-center gap-2">
-                      {isLoading ? (
-                        <>
-                          <motion.div
-                            className="w-5 h-10 border-2 border-white/30 border-t-white rounded-full"
-                            animate={{ rotate: 360 }}
-                            transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                          />
-                          Sending...
-                        </>
-                      ) : (
-                        <>
-                          Send Message
-                          <motion.span
-                            animate={{ x: [0, 5, 0] }}
-                            transition={{ duration: 1.5, repeat: Infinity }}
-                          >
-                            ✈️
-                          </motion.span>
-                        </>
-                      )}
-                    </span>
-                  </ConfettiButton>
-                </motion.div>
-                <motion.div variants={itemVariants} className="text-center">
-                  {error && (
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.8, y: 20 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      className="bg-red-100 border border-red-300 text-red-800 px-4 py-3 rounded-2xl flex items-center justify-center gap-2"
-                    >
-                      <span>❌</span>
-                      <span className="font-medium">{error}</span>
-                    </motion.div>
-                  )}
-                </motion.div>
-              </div>
-            </motion.div>
-            <motion.div
-              className="absolute -top-10 -right-10 w-20 h-20 bg-gradient-to-br from-purple-400/20 to-pink-400/20 rounded-full blur-xl"
-              animate={{
-                scale: [1, 1.2, 1],
-                opacity: [0.5, 0.8, 0.5]
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            />
-            <motion.div
-              className="absolute -bottom-10 -left-10 w-16 h-16 bg-gradient-to-br from-blue-400/20 to-purple-400/20 rounded-full blur-lg"
-              animate={{
-                scale: [1, 1.1, 1],
-                opacity: [0.3, 0.6, 0.3]
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: 1
-              }}
-            />
-          </motion.form>
-        </motion.div>
-      </div>
-
-      {/* Success Popup */}
-      {success && (
-        <motion.div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50"
-          onClick={handleClosePopup}
-          initial="hidden"
-          animate="visible"
-          exit="exit"
-          variants={popupVariants}
-        >
-          <motion.div
-            className="bg-white/20 backdrop-blur-md border border-white/30 rounded-xl p-6 max-w-md text-center shadow-lg"
-            onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside
-            variants={popupVariants}
-          >
-            <div className="flex justify-center mb-4">
-              <motion.div
-                className="text-4xl"
-                animate={{ rotate: [0, 360], scale: [1, 1.2, 1] }}
-                transition={{ duration: 1, repeat: 1, ease: "easeOut" }}
-              >
-                🎉
-              </motion.div>
+            <h1 className="text-7xl md:text-9xl font-heading font-black text-brutalist-black uppercase leading-[0.8] tracking-tighter">
+              GET IN<br />TOUCH
+            </h1>
+            <div className="bg-brutalist-black text-brutalist-white px-4 py-2 font-heading font-black text-xl uppercase self-start">
+              DIRECTORY_04
             </div>
-            <h3 className="text-2xl font-bold text-white mb-2">Success!</h3>
-            <p className="text-gray-200 mb-4">Message sent successfully! I&apos;ll get back to you soon.</p>
-            <motion.button
-              onClick={handleClosePopup}
-              className="px-4 py-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Close
-            </motion.button>
           </motion.div>
+
+          <div className="flex flex-col gap-8">
+            <div className="border-4 border-brutalist-black p-6 bg-brutalist-cyan shadow-brutalist">
+              <h3 className="text-xl font-black uppercase text-brutalist-black mb-2 italic">Electronic Mail</h3>
+              <p className="text-2xl font-black text-brutalist-black uppercase tracking-tighter">haseebdev786@gmail.com</p>
+            </div>
+            <div className="border-4 border-brutalist-black p-6 bg-brutalist-yellow shadow-brutalist">
+              <h3 className="text-xl font-black uppercase text-brutalist-black mb-2 italic">Social Networks</h3>
+              <div className="flex gap-4">
+                {["GitHub", "LinkedIn", "Twitter"].map(s => (
+                  <span key={s} className="bg-brutalist-black text-brutalist-white px-3 py-1 font-heading font-bold text-sm uppercase cursor-pointer hover:bg-brutalist-white hover:text-brutalist-black transition-colors border-2 border-brutalist-black">
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="border-4 border-brutalist-black p-6 bg-brutalist-pink shadow-brutalist">
+              <h3 className="text-xl font-black uppercase text-brutalist-black mb-2 italic">Availability</h3>
+              <p className="text-2xl font-black text-brutalist-black uppercase tracking-tighter">Open for Q1 2026</p>
+            </div>
+          </div>
+        </div>
+
+        {/* RIGHT CONTENT (FORM) */}
+        <motion.div
+          className="lg:col-span-7"
+          initial={{ y: 100, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          <form
+            ref={formRef}
+            onSubmit={sendEmail}
+            className="border-8 border-brutalist-black p-8 md:p-12 bg-brutalist-white shadow-brutalist-lg flex flex-col gap-8 relative overflow-hidden"
+          >
+            <div className="absolute top-0 right-0 bg-brutalist-black text-brutalist-white px-6 py-2 font-heading font-black text-sm uppercase">
+              Transmission Form
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="flex flex-col gap-2">
+                <label className="text-xl font-black uppercase text-brutalist-black tracking-tight underline decoration-4">Sender Name</label>
+                <input
+                  type="text"
+                  name="user_name"
+                  required
+                  className="bg-brutalist-white border-4 border-brutalist-black p-4 text-xl font-bold uppercase focus:bg-brutalist-yellow focus:outline-none transition-colors"
+                  placeholder="Insert Name"
+                />
+              </div>
+              <div className="flex flex-col gap-2">
+                <label className="text-xl font-black uppercase text-brutalist-black tracking-tight underline decoration-4">Sender Email</label>
+                <input
+                  type="email"
+                  name="user_email"
+                  required
+                  className="bg-brutalist-white border-4 border-brutalist-black p-4 text-xl font-bold uppercase focus:bg-brutalist-yellow focus:outline-none transition-colors"
+                  placeholder="name@email.com"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label className="text-xl font-black uppercase text-brutalist-black tracking-tight underline decoration-4">Subject Reference</label>
+              <input
+                type="text"
+                name="subject"
+                required
+                className="bg-brutalist-white border-4 border-brutalist-black p-4 text-xl font-bold uppercase focus:bg-brutalist-yellow focus:outline-none transition-colors"
+                placeholder="Topic of Discussion"
+              />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label className="text-xl font-black uppercase text-brutalist-black tracking-tight underline decoration-4">Encoded Message</label>
+              <textarea
+                rows={6}
+                name="user_message"
+                required
+                className="bg-brutalist-white border-4 border-brutalist-black p-4 text-xl font-bold uppercase focus:bg-brutalist-yellow focus:outline-none transition-colors resize-none"
+                placeholder="Write your transmission here..."
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={isLoading}
+              onClick={() => {
+                const confetti = require('canvas-confetti');
+                confetti({
+                  particleCount: 100,
+                  spread: 60,
+                  origin: { y: 0.8 },
+                  colors: ['#000000', '#DCEFFB', '#FFD100', '#FF3E9E']
+                });
+              }}
+              className="brutalist-btn text-3xl py-6 flex items-center justify-center gap-4 disabled:opacity-50"
+            >
+              {isLoading ? "TRANSMITTING..." : "SEND TRANSMISSION"}
+            </button>
+
+            {success && (
+              <motion.div
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="bg-brutalist-cyan border-4 border-brutalist-black p-6 text-center shadow-brutalist"
+              >
+                <p className="text-2xl font-black uppercase text-brutalist-black">Message Received Successfully.</p>
+              </motion.div>
+            )}
+
+            {error && (
+              <motion.div
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="bg-brutalist-pink border-4 border-brutalist-black p-6 text-center shadow-brutalist"
+              >
+                <p className="text-2xl font-black uppercase text-brutalist-black">Error Encountered: {error}</p>
+              </motion.div>
+            )}
+          </form>
         </motion.div>
-      )}
-    </motion.div>
+
+      </div>
+    </div>
   );
 };
 

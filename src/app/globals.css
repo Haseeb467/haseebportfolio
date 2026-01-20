@@ -1,6 +1,36 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    @apply selection:bg-brutalist-yellow selection:text-brutalist-black;
+  }
+
+  /* Hide default scrollbar for a custom feel */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .brutalist-card {
+    @apply border-3 border-brutalist-black shadow-brutalist bg-brutalist-white transition-all duration-200;
+  }
+
+  .brutalist-btn {
+    @apply border-3 border-brutalist-black shadow-brutalist px-6 py-3 bg-brutalist-yellow text-brutalist-black font-bold uppercase tracking-tight transition-all duration-100 active:translate-x-1 active:translate-y-1 active:shadow-none hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-lg;
+  }
+
+  .brutalist-border {
+    @apply border-4 border-brutalist-black;
+  }
+}
+
+html {
+  scroll-behavior: initial;
+}
+
 @import "../components/lightswind.css";
 .typewriter-text {
   display: inline-block;

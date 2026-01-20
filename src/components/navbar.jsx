@@ -4,20 +4,30 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import NavLink from "./navLink";
+import Script from "next/script";
 
 const links = [
-  { url: "/", title: "Home" },
-  { url: "/about", title: "About" },
-  { url: "/portfolio", title: "Portfolio" },
-  { url: "/contact", title: "Contact" },
+  { url: "#home", title: "Home" },
+  { url: "#about", title: "About" },
+  { url: "#works", title: "Works" },
+  { url: "#contact", title: "Contact", mobileOnly: true },
 ];
 
 const socialLinks = [
-  { url: "https://github.com/yourusername", src: "/github.png", alt: "github" },
-  { url: "https://www.facebook.com/inoxent.malik.817310", src: "/facebook.png", alt: "facebook" },
-  { url: "https://www.fiverr.com/users/insanegaming607/", src: "/fiver.png", alt: "fiver" },
-  { url: "https://www.linkedin.com/in/haseeb-maqsood-069b66243", src: "/linkedin.png", alt: "linkedin" },
+  {
+    url: "https://github.com/haseeb467",
+    alt: "github",
+    isLordicon: true,
+    iconSrc: "https://cdn.lordicon.com/acgiczyg.json"
+  },
+  {
+    url: "https://www.linkedin.com/in/haseeb-maqsood-069b66243",
+    alt: "linkedin",
+    isLordicon: true,
+    iconSrc: "https://cdn.lordicon.com/qgebwute.json"
+  },
 ];
 
 const Navbar = () => {
@@ -25,119 +35,146 @@ const Navbar = () => {
   const pathname = usePathname();
 
   return (
-    <nav className="w-full fixed top-0 z-50 px-4 py-4">
-      <div className="w-full max-w-6xl mx-auto bg-white/20 backdrop-blur-md rounded-full border border-white/30 shadow-md">
-        <div className="flex items-center justify-between px-6 h-16 relative">
-          {/* LEFT LINKS (desktop only) */}
-          <div className="hidden md:flex gap-8 font-medium text-gray-800">
-            {links.map((link) => (
-              <Link
-                href={link.url}
-                key={link.title}
-                className={`hover:text-black transition-all duration-300 relative ${
-                  pathname === link.url
-                    ? "text-black font-semibold"
-                    : "text-gray-700"
-                }`}
-              >
-                {link.title}
-              </Link>
-            ))}
-          </div>
+    <nav className="w-full fixed top-0 z-50 px-4 md:px-12 py-8">
+      <div className="w-full max-w-7xl mx-auto flex items-center justify-between">
+        {/* LOGO */}
+        <div className="z-50">
+          <Link
+            href="#home"
+            className="flex items-center gap-2 group"
+          >
+            <div className="bg-brutalist-black p-3 border-2 border-brutalist-black group-hover:bg-brutalist-yellow transition-colors duration-200">
+              <span className="text-brutalist-white group-hover:text-brutalist-black text-xl font-heading font-black leading-none">H</span>
+            </div>
+            <div className="hidden sm:block border-2 border-brutalist-black px-4 py-2 bg-brutalist-white font-heading font-black tracking-tighter shadow-[4px_4px_0px_0px_#000] group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none transition-all">
+              HASEEB.DEV
+            </div>
+          </Link>
+        </div>
 
-          {/* CENTER LOGO */}
-          <div className="absolute left-1/2 transform -translate-x-1/2">
-            <Link
-              href="/"
-              className="text-sm bg-gradient-to-r from-gray-900 to-black rounded-xl px-3 py-1.5 font-bold flex items-center shadow-lg hover:scale-105 transition-transform duration-200"
-            >
-              <span className="text-white mr-1.5">Haseeb</span>
-              <span className="bg-white text-black px-2 py-0.5 rounded-lg font-semibold">
-                Maqsood
-              </span>
-            </Link>
-          </div>
+        {/* DESKTOP MENU */}
+        <div className="hidden md:flex items-center gap-2 bg-brutalist-white p-2 border-4 border-brutalist-black shadow-brutalist">
+          {links.filter(l => !l.mobileOnly).map((link) => (
+            <NavLink link={link} key={link.title} />
+          ))}
+        </div>
 
-          {/* RIGHT SOCIAL ICONS (desktop only) */}
-          <div className="hidden md:flex gap-4">
+        {/* SOCIALS & HIRE ME (DESKTOP) */}
+        <div className="hidden lg:flex items-center gap-6">
+          <div className="flex gap-4">
             {socialLinks.map((social) => (
               <Link
                 key={social.alt}
                 href={social.url}
                 target="_blank"
-                className="p-2 rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300 hover:scale-110"
+                className="w-10 h-10 border-2 bg-[#facc15] border-brutalist-black flex items-center justify-center hover:bg-brutalist-yellow transition-colors shadow-[2px_2px_0px_0px_#000]"
               >
-                <Image
-                  src={social.src}
-                  alt={social.alt}
-                  width={20}
-                  height={20}
-                  className="opacity-80 hover:opacity-100"
-                />
+                {social.isLordicon ? (
+                  <lord-icon
+                    src={social.iconSrc}
+                    trigger="loop"
+                    stroke="bold"
+                    colors="primary:#000000,secondary:#000000"
+                    style={{ width: "32px", height: "32px" }}
+                  />
+                ) : (
+                  <Image
+                    src={social.src}
+                    alt={social.alt}
+                    width={20}
+                    height={20}
+                    className="invert"
+                  />
+                )}
               </Link>
             ))}
           </div>
+          <Link
+            href="#contact"
+            onClick={() => {
+              const confetti = require('canvas-confetti');
+              confetti({
+                particleCount: 80,
+                spread: 50,
+                origin: { y: 0.1, x: 0.9 },
+                colors: ['#000000', '#DCEFFB', '#FFD100', '#FF3E9E']
+              });
+            }}
+            className="brutalist-btn text-sm py-2"
+          >
+            LET&apos;S TALK
+          </Link>
+        </div>
 
-          {/* MOBILE MENU BUTTON */}
-          <div className="md:hidden z-40">
-            <button
-              className="w-8 h-6 flex flex-col z-50 justify-between"
-              onClick={() => setOpen(!open)}
-            >
-              <span
-                className={`h-0.5 w-8 bg-gray-900 rounded transition-all duration-300 ${
-                  open ? "rotate-45 translate-y-2 z-50 bg-white" : ""
-                }`}
-              ></span>
-              <span
-                className={`h-0.5 w-8 bg-gray-900 rounded transition-all duration-300 ${
-                  open ? "opacity-0" : "opacity-100 "
-                }`}
-              ></span>
-              <span
-                className={`h-0.5 w-8 bg-gray-900 rounded transition-all duration-300 ${
-                  open ? "-rotate-45 -translate-y-2 z-50 bg-white"  : ""
-                }`}
-              ></span>
-            </button>
-          </div>
+        {/* MOBILE MENU BUTTON */}
+        <div className="md:hidden z-50">
+          <button
+            className="w-12 h-12 bg-brutalist-yellow border-3 border-brutalist-black shadow-[4px_4px_0px_0px_#000] flex flex-col items-center justify-center gap-1.5 active:translate-x-1 active:translate-y-1 active:shadow-none transition-all"
+            onClick={() => setOpen(!open)}
+          >
+            <motion.span
+              animate={open ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
+              className="w-8 h-1 bg-brutalist-black"
+            ></motion.span>
+            <motion.span
+              animate={open ? { opacity: 0 } : { opacity: 1 }}
+              className="w-8 h-1 bg-brutalist-black"
+            ></motion.span>
+            <motion.span
+              animate={open ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
+              className="w-8 h-1 bg-brutalist-black"
+            ></motion.span>
+          </button>
         </div>
       </div>
 
       {/* MOBILE MENU OVERLAY */}
-      <motion.div
-        initial={{ x: "100%" }}
-        animate={{ x: open ? "0%" : "100%" }}
-        transition={{ type: "tween", duration: 0.4 }}
-        className="fixed top-0 right-0 w-full h-screen bg-black/95 text-white flex flex-col items-center justify-center gap-10 text-2xl z-40"
-      >
-        {links.map((link) => (
-          <Link
-            key={link.title}
-            href={link.url}
-            onClick={() => setOpen(false)}
-            className={`transition-colors duration-300 ${
-              pathname === link.url ? "text-yellow-300 font-bold" : ""
-            }`}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, x: "100%" }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: "100%" }}
+            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+            className="fixed inset-0 w-full h-screen bg-brutalist-yellow z-[45] flex flex-col items-center justify-center gap-8 p-8"
           >
-            {link.title}
-          </Link>
-        ))}
+            {links.map((link) => (
+              <Link
+                key={link.title}
+                href={link.url}
+                onClick={() => setOpen(false)}
+                className="text-5xl font-heading font-black text-brutalist-black uppercase tracking-tighter hover:italic transition-all"
+              >
+                {link.title}
+              </Link>
+            ))}
 
-        {/* SOCIAL ICONS */}
-        <div className="flex gap-6 mt-8">
-          {socialLinks.map((social) => (
-            <Link
-              key={social.alt}
-              href={social.url}
-              target="_blank"
-              className="p-3 rounded-full bg-white/20 hover:bg-white/30 transition-all duration-300"
-            >
-              <Image src={social.src} alt={social.alt} width={24} height={24} />
-            </Link>
-          ))}
-        </div>
-      </motion.div>
+            <div className="flex gap-8 mt-12">
+              {socialLinks.map((social) => (
+                <Link
+                  key={social.alt}
+                  href={social.url}
+                  target="_blank"
+                  className="w-16 h-16 border-4 border-brutalist-black flex items-center justify-center bg-brutalist-white shadow-brutalist overflow-hidden"
+                >
+                  {social.isLordicon ? (
+                    <lord-icon
+                      src={social.iconSrc}
+                      trigger="loop"
+                      stroke="bold"
+                      colors="primary:#000000,secondary:#000000"
+                      style={{ width: "50px", height: "50px" }}
+                    />
+                  ) : (
+                    <Image src={social.src} alt={social.alt} width={32} height={32} className="invert" />
+                  )}
+                </Link>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <Script src="https://cdn.lordicon.com/lordicon.js" strategy="afterInteractive" />
     </nav>
   );
 };
