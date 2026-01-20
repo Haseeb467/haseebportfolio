@@ -86,7 +86,7 @@ const Contact = () => {
                         </div>
                         <div className="border-4 border-brutalist-black p-6 bg-brutalist-pink shadow-brutalist">
                             <h3 className="text-xl font-black uppercase text-brutalist-black mb-2 italic">Availability</h3>
-                            <p className="text-2xl font-black text-brutalist-black uppercase tracking-tighter">Open for Q1 2026</p>
+                            <p className="text-2xl font-black text-brutalist-black uppercase tracking-tighter">Open  for  Q1  2026</p>
                         </div>
                     </div>
                 </div>

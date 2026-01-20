@@ -8,23 +8,27 @@ import Link from "next/link";
 const roles = [
     {
         title: "Full Stack Developer",
-        desc: "Engineering end-to-end digital ecosystems where complex backend architecture meets high-fidelity interface design."
+        desc: "I’m a versatile full-stack developer crafting scalable, user-centric web applications with modern JavaScript frameworks and robust backend solutions. Explore my projects to see my end-to-end expertise in action!"
     },
     {
-        title: "AI Engineer",
-        desc: "Pioneering autonomous intelligence systems and LLM integration to redefine modern computational possibilities."
+        title: "Agentic AI Developer",
+        desc: "Designing autonomous AI agents and LLM-powered systems that solve complex problems independently. Expert in agent frameworks and intelligent automation, building production-ready solutions that enhance workflows and unlock new possibilities."
     },
     {
         title: "Mern Stack Developer",
-        desc: "Architecting robust, performance-optimized applications through the elite synergy of MongoDB, Express, React, and Node.js."
+        desc: "Specializing in the MERN stack, I build high-performance, dynamic web applications with MongoDB, Express.js, React, and Node.js. Check out my work to see seamless front-to-back solutions!"
     },
     {
         title: "AI-Driven Developer",
-        desc: "Harnessing the cutting edge of generative AI and neural automation to build the next generation of intelligent tools."
+        desc: "Building intelligent, scalable AI solutions with expertise in generative AI, prompt engineering, and neural automation. Transforming complex problems into elegant, AI-enhanced products."
     },
     {
         title: "UI/UX Architect",
-        desc: "Sculpting digital experiences through structural honesty, premium typography, and advanced sensory interactions."
+        desc: "I create intuitive, user-centered interfaces that prioritize accessibility, performance, and visual appeal. My expertise in UI/UX design ensures seamless user experiences across all devices."
+    },
+    {
+        title: "WordPress Developer",
+        desc: "As a WordPress developer, I create custom themes, plugins, and optimized websites tailored to your needs. Dive into my portfolio to see my WordPress-powered projects!"
     }
 ];
 

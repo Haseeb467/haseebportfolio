@@ -15,17 +15,17 @@ const experiences = [
     {
         title: "Freelancer",
         date: "2023 - 2025",
-        desc: "Delivered customized web solutions focusing on performance and Neo-Brutalist UX for global clients."
+        desc: "Developed and delivered customized web solutions for diverse clients across business websites, e-commerce platforms, and portfolio sites. Specialized in responsive design, SEO optimization, and performance-driven development while ensuring seamless client collaboration and timely project delivery."
     },
     {
         title: "AI Agent Developer",
         date: "2024 - Present",
-        desc: "Architecting autonomous agents using LangChain and Gemini for complex automation workflows."
+        desc: "Built and deployed AI agents using LangChain, Gemini API, and CrewAI. Worked on automation solutions such as WhatsApp chatbots, AI calling agents with Twilio, and tool-calling style agents integrated with web applications."
     },
     {
         title: "MERN Stack Specialist",
         date: "2023 - 2025",
-        desc: "Building scalable full-stack applications with robust architecture and intentional design."
+        desc: "Developed full-stack applications using MongoDB, Express.js, React, and Node.js. Built secure authentication systems, role-based dashboards, and real-time features with a focus on performance and clean UI/UX."
     }
 ];
 
@@ -59,6 +59,7 @@ const About = () => {
                                         alt="Haseeb"
                                         width={250}
                                         height={250}
+                                        priority
                                         className="object-cover"
                                     />
                                 </div>
@@ -119,7 +120,7 @@ const About = () => {
                                             {exp.date}
                                         </div>
                                         <h3 className="text-3xl font-heading font-black text-brutalist-black mb-2 uppercase">{exp.title}</h3>
-                                        <p className="text-lg font-bold text-brutalist-black/70 leading-tight uppercase">
+                                        <p className="text-md font-bold text-brutalist-black/70 leading-tight uppercase">
                                             {exp.desc}
                                         </p>
                                     </div>
