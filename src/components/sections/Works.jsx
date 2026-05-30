@@ -3,12 +3,22 @@
 import { motion, useScroll, useTransform, useVelocity, useSpring, useMotionValueEvent } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
 import ImageTrailEffect from "@/components/lightswind/ImageTrailEffect";
 
 const items = [
     {
         id: 1,
+        color: "bg-gradient-to-br from-[#020806] via-[#082319] to-[#00d084]",
+        title: "Auto Skin Wraps",
+        desc: "A custom-coded automotive styling website for wraps, PPF, window tint, headliners, ceramic coatings, and premium vehicle finish services. Designed with a bold dark interface, green accents, service cards, gallery sections, testimonials, and a conversion-focused quote flow.",
+        img: "/autoskinwraps-2.png",
+        link: "https://autoskinwraps.com/",
+        tech: ["Custom Code", "Next.js", "Tailwind CSS", "Responsive UI"],
+        imageClassName: "object-cover object-top",
+    },
+    {
+        id: 2,
         color: "bg-gradient-to-br from-gray-700 to-yellow-400",
         title: "Next.js Commerce",
         desc: "A modern e-commerce platform built with Next.js. Features include user authentication, product catalog, shopping cart functionality, and secure payment integration with Stripe API.",
@@ -17,7 +27,7 @@ const items = [
         tech: ["Next.js", "TypeScript", "Stripe"],
     },
     {
-        id: 2,
+        id: 3,
         color: "bg-gradient-to-br from-red-800 to-indigo-400",
         title: "WispWish AI",
         desc: "An AI-powered gifting platform where users can generate personalized gifts such as poems, images, voices, and songs. Built with full-stack technologies to provide a seamless and creative gift experience.",
@@ -26,7 +36,7 @@ const items = [
         tech: ["Node.js", "OpenAI", "React", "MongoDB"],
     },
     {
-        id: 3,
+        id: 4,
         color: "bg-gradient-to-br from-[#2c4d44] to-teal-600",
         title: "Service Business",
         desc: "A professional service-oriented website built with WordPress and Elementor. It features a modern design, responsive layout, and customizable sections to showcase services and portfolio effectively.",
@@ -35,7 +45,7 @@ const items = [
         tech: ["WordPress", "Elementor", "SEO Friendly"],
     },
     {
-        id: 4,
+        id: 5,
         color: "bg-gradient-to-br from-yellow-600 to-yellow-400",
         title: "AI Voice Agent",
         desc: "An AI-powered voice assistant built with Next.js and OpenAI. Features include real-time voice-to-text conversion, natural language processing, and dynamic responses to user queries.",
@@ -44,13 +54,23 @@ const items = [
         tech: ["Next.js", "TypeScript", "OpenAI API", "Twilio API", "Bland Ai", "MongoDB"],
     },
     {
-        id: 5,
+        id: 6,
         color: "bg-gradient-to-br from-yellow-600 to-yellow-400",
         title: "SmartLedger",
         desc: "An agentic AI-powered conversational assistant built with Next.js and modern AI models. It allows users to naturally log expenses and tasks through chat, automatically stores them in a database, and intelligently manages reminders and follow-ups using autonomous agents.",
         img: "/smartledger.png",
         link: "https://calling-agent-omega.vercel.app",
         tech: ["Next.js", "TypeScript", "OpenAI API", "Twilio API", "Bland Ai", "MongoDB"],
+    },
+    {
+        id: 7,
+        color: "bg-gradient-to-br from-[#fff] via-[#fff] to-[#00d084]",
+        title: "Doctor Website",
+        desc: "A healthcare website for family medicine, preventive care, occupational health, lifestyle management, and patient wellness services. Designed with a clean professional interface, trust-focused branding, service cards, patient testimonials, and appointment booking experience.",
+        img: "/doctor-website.png",
+        link: "https://doctor-website-beta-flame.vercel.app/",
+        tech: ["Next.js", "Tailwind CSS", "Responsive UI"],
+        imageClassName: "object-cover object-top",
     },
 ];
 
@@ -77,21 +97,26 @@ const ProjectCard = ({ item, scrollVelocity }) => {
                             </span>
                         ))}
                     </div>
-                    <Link href={item.link} className="brutalist-btn mt-4 w-full text-center">
+                    <Link
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="brutalist-btn mt-4 w-full text-center"
+                    >
                         VIEW PROJECT
                     </Link>
                 </div>
 
                 {/* IMAGE CONTENT */}
                 <motion.div
-                    className="relative aspect-video lg:aspect-square border-8 border-brutalist-black shadow-brutalist overflow-hidden"
+                    className={item.imageFrame || "relative aspect-video lg:aspect-square border-8 border-brutalist-black shadow-brutalist overflow-hidden"}
                     style={{ filter: useTransform(blurValue, v => `blur(${v}px)`) }}
                 >
                     <Image
                         src={item.img}
                         alt={item.title}
                         fill
-                        className="object-cover"
+                        className={item.imageClassName || "object-cover"}
                     />
                 </motion.div>
             </div>
@@ -103,7 +128,7 @@ const Works = () => {
     const targetRef = useRef(null);
     const { scrollYProgress } = useScroll({ target: targetRef });
 
-    const x = useTransform(scrollYProgress, [0, 1], ["0%", "-80%"]);
+    const x = useTransform(scrollYProgress, [0, 1], ["0%", "-85.714%"]);
     const scrollVelocity = useVelocity(scrollYProgress);
     const smoothVelocity = useSpring(scrollVelocity, { stiffness: 100, damping: 30 });
 
@@ -158,7 +183,7 @@ const Works = () => {
             </div>
 
             {/* HORIZONTAL SCROLL SECTION */}
-            <div ref={targetRef} className="h-[500vh] relative">
+            <div ref={targetRef} className="h-[700vh] relative">
                 <div className="sticky top-0 h-screen flex items-center overflow-hidden">
                     <motion.div style={{ x }} className="flex">
                         {items.map((item) => (
