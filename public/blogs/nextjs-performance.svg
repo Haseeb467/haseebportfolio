@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <title>Next.js in Production: Streaming and Server Actions</title>
+  <desc>Illustration of a server rendering waterfall turning into a streamed timeline with a fast first paint.</desc>
+  <rect width="1200" height="800" fill="#000000"/>
+  <g stroke="#16232a" stroke-width="1">
+    <path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200M0 600H1200M0 700H1200M100 0V800M200 0V800M300 0V800M400 0V800M500 0V800M600 0V800M700 0V800M800 0V800M900 0V800M1000 0V800M1100 0V800"/>
+  </g>
+
+  <!-- blocking waterfall -->
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <text x="70" y="110" fill="#22D3EE" font-size="26" letter-spacing="3">BLOCKING RENDER</text>
+  </g>
+  <g>
+    <rect x="70" y="140" width="420" height="44" fill="#22D3EE" opacity="0.35"/>
+    <rect x="70" y="196" width="300" height="44" fill="#22D3EE" opacity="0.5"/>
+    <rect x="70" y="252" width="520" height="44" fill="#22D3EE" opacity="0.7"/>
+    <rect x="70" y="308" width="640" height="44" fill="#22D3EE"/>
+  </g>
+
+  <!-- streamed timeline -->
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <text x="660" y="110" fill="#FACC15" font-size="26" letter-spacing="3">STREAMED RENDER</text>
+  </g>
+  <g>
+    <rect x="660" y="140" width="180" height="44" fill="#FACC15"/>
+    <rect x="840" y="196" width="150" height="44" fill="#FACC15" opacity="0.8"/>
+    <rect x="990" y="252" width="140" height="44" fill="#FACC15" opacity="0.6"/>
+    <rect x="660" y="308" width="470" height="44" fill="#FACC15" opacity="0.45"/>
+  </g>
+
+  <!-- marker -->
+  <path d="M660 400V440" stroke="#FF3E9E" stroke-width="5"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <text x="660" y="486" fill="#FF3E9E" font-size="24" letter-spacing="2">FIRST CONTENTFUL PAINT</text>
+  </g>
+
+  <!-- metric cards -->
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <rect x="70" y="540" width="320" height="150" fill="#22D3EE"/>
+    <text x="95" y="600" fill="#000000" font-size="46" letter-spacing="-1">TTFB</text>
+    <text x="95" y="650" fill="#000000" font-size="24">CACHE + RSC</text>
+
+    <rect x="430" y="540" width="320" height="150" fill="#FACC15"/>
+    <text x="455" y="600" fill="#000000" font-size="46" letter-spacing="-1">EDGE</text>
+    <text x="455" y="650" fill="#000000" font-size="24">RUNTIME</text>
+
+    <rect x="790" y="540" width="340" height="150" fill="#FF3E9E"/>
+    <text x="815" y="600" fill="#000000" font-size="46" letter-spacing="-1">LIGHTHOUSE</text>
+    <text x="815" y="650" fill="#000000" font-size="24">100 / PERF</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <text x="70" y="762" fill="#22D3EE" font-size="26" letter-spacing="3">FIELD NOTES // WEB PERFORMANCE</text>
+    <text x="1130" y="762" fill="#ffffff" font-size="26" text-anchor="end" letter-spacing="3">02</text>
+  </g>
+</svg>

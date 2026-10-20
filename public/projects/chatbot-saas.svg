@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" fill="none">
+  <title>Embeddable Chatbot SaaS — project overview</title>
+  <desc>A conceptual illustration of copying an embed code to add a chatbot to a website. This project is not live yet.</desc>
+  <rect width="1200" height="1000" fill="#181127"/>
+  <g stroke="#322342" stroke-width="1">
+    <path d="M0 200H1200M0 400H1200M0 600H1200M0 800H1200M200 0V1000M400 0V1000M600 0V1000M800 0V1000M1000 0V1000"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="70" y="65" width="284" height="46" fill="#d2baff"/>
+    <text x="91" y="95" fill="#181127" font-size="21" font-weight="700" letter-spacing="2">PROJECT OVERVIEW</text>
+    <text x="70" y="196" fill="#fff" font-size="68" font-weight="700" letter-spacing="-3">Your website.</text>
+    <text x="70" y="272" fill="#d2baff" font-size="68" font-weight="700" letter-spacing="-3">One embed. A chatbot.</text>
+    <rect x="84" y="342" width="1000" height="456" fill="#08050e"/>
+    <rect x="70" y="328" width="1000" height="456" rx="3" fill="#f6f1ff" stroke="#d2baff" stroke-width="4"/>
+    <path d="M70 394H1070" stroke="#d2baff" stroke-width="3"/>
+    <circle cx="102" cy="361" r="7" fill="#7042a6"/>
+    <circle cx="128" cy="361" r="7" fill="#a880d4"/>
+    <circle cx="154" cy="361" r="7" fill="#d2baff"/>
+    <text x="198" y="369" fill="#65467f" font-size="22" letter-spacing="2">YOUR WEBSITE</text>
+    <rect x="115" y="440" width="205" height="18" rx="3" fill="#b3a3c9"/>
+    <rect x="115" y="488" width="385" height="35" rx="3" fill="#322342"/>
+    <rect x="115" y="540" width="298" height="35" rx="3" fill="#322342"/>
+    <rect x="115" y="606" width="350" height="13" rx="3" fill="#cfc5df"/>
+    <rect x="115" y="634" width="300" height="13" rx="3" fill="#cfc5df"/>
+    <rect x="115" y="692" width="170" height="45" rx="3" fill="#7042a6"/>
+    <rect x="586" y="438" width="447" height="303" fill="#d2baff"/>
+    <rect x="574" y="426" width="447" height="303" fill="#fff" stroke="#322342" stroke-width="3"/>
+    <rect x="574" y="426" width="447" height="66" fill="#7042a6"/>
+    <path d="M601 445H627V465H610L601 472V445Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+    <text x="645" y="468" fill="#fff" font-size="25" font-weight="700">Website assistant</text>
+    <rect x="598" y="516" width="330" height="57" rx="9" fill="#eee5fa"/>
+    <text x="618" y="552" fill="#322342" font-size="23">How can I help you?</text>
+    <rect x="721" y="592" width="274" height="50" rx="9" fill="#7042a6"/>
+    <circle cx="757" cy="617" r="5" fill="#fff"/>
+    <circle cx="780" cy="617" r="5" fill="#fff"/>
+    <circle cx="803" cy="617" r="5" fill="#fff"/>
+    <rect x="598" y="665" width="398" height="40" rx="6" fill="#f6f1ff" stroke="#d2baff" stroke-width="2"/>
+    <path d="M961 678L975 685L961 692" stroke="#7042a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="70" y="863" fill="#d2baff" font-size="23" font-weight="700">01 / COPY CODE</text>
+    <text x="467" y="863" fill="#d2baff" font-size="23" font-weight="700">02 / EMBED</text>
+    <text x="840" y="863" fill="#d2baff" font-size="23" font-weight="700">03 / CHAT</text>
+    <path d="M315 855H419M404 844L419 855L404 866M674 855H792M777 844L792 855L777 866" stroke="#856799" stroke-width="3"/>
+    <path d="M70 901H1130" stroke="#543c67" stroke-width="2"/>
+    <text x="70" y="951" fill="#cfc5df" font-size="24">Simple setup. No coding expertise needed.</text>
+    <text x="949" y="951" fill="#d2baff" font-size="21" font-weight="700">NOT LIVE YET</text>
+  </g>
+</svg>

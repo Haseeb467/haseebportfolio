@@ -12,6 +12,7 @@ const links = [
   { url: "#home", title: "Home" },
   { url: "#about", title: "About" },
   { url: "#works", title: "Works" },
+  { url: "/blogs", title: "Blogs" },
   { url: "#contact", title: "Contact", mobileOnly: true },
 ];
 

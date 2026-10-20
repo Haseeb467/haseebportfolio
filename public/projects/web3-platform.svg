@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" fill="none">
+  <title>Web3 Crypto Platform — project overview</title>
+  <desc>A conceptual overview of market and investment data, wallet transactions, and custom payment flows.</desc>
+  <rect width="1200" height="1000" fill="#08282d"/>
+  <g stroke="#153b41" stroke-width="1">
+    <path d="M0 200H1200M0 400H1200M0 600H1200M0 800H1200M200 0V1000M400 0V1000M600 0V1000M800 0V1000M1000 0V1000"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="70" y="65" width="284" height="46" fill="#86e8cd"/>
+    <text x="91" y="95" fill="#08282d" font-size="21" font-weight="700" letter-spacing="2">PROJECT OVERVIEW</text>
+    <text x="70" y="196" fill="#fff" font-size="68" font-weight="700" letter-spacing="-3">Data. Wallets.</text>
+    <text x="70" y="272" fill="#86e8cd" font-size="68" font-weight="700" letter-spacing="-3">Payments, end to end.</text>
+    <rect x="82" y="348" width="497" height="249" fill="#04191d"/>
+    <rect x="70" y="336" width="497" height="249" fill="#103a41" stroke="#42737b" stroke-width="2"/>
+    <text x="100" y="389" fill="#b1ced1" font-size="21" font-weight="700" letter-spacing="2">01 / DATA</text>
+    <path d="M108 449H154M108 469H176M108 489H143" stroke="#86e8cd" stroke-width="7" stroke-linecap="square"/>
+    <text x="205" y="454" fill="#fff" font-size="34" font-weight="700">Market &amp;</text>
+    <text x="205" y="497" fill="#fff" font-size="34" font-weight="700">investment data</text>
+    <text x="100" y="550" fill="#b1ced1" font-size="24">Custom data handling</text>
+    <rect x="645" y="348" width="497" height="249" fill="#04191d"/>
+    <rect x="633" y="336" width="497" height="249" fill="#103a41" stroke="#42737b" stroke-width="2"/>
+    <text x="663" y="389" fill="#b1ced1" font-size="21" font-weight="700" letter-spacing="2">02 / TRANSACTIONS</text>
+    <rect x="666" y="432" width="64" height="50" rx="5" stroke="#86e8cd" stroke-width="4"/>
+    <path d="M730 447H709V468H730" stroke="#86e8cd" stroke-width="4"/>
+    <text x="770" y="454" fill="#fff" font-size="34" font-weight="700">Wallet</text>
+    <text x="770" y="497" fill="#fff" font-size="34" font-weight="700">transactions</text>
+    <text x="663" y="550" fill="#b1ced1" font-size="24">Transaction processing</text>
+    <path d="M319 585V633H600M882 585V633H600V678M588 664L600 678L612 664" stroke="#86e8cd" stroke-width="3"/>
+    <rect x="82" y="690" width="1060" height="171" fill="#04191d"/>
+    <rect x="70" y="678" width="1060" height="171" fill="#86e8cd"/>
+    <text x="104" y="729" fill="#164d4b" font-size="21" font-weight="700" letter-spacing="2">03 / PAYMENTS</text>
+    <text x="104" y="794" fill="#08282d" font-size="46" font-weight="700" letter-spacing="-1">Custom payment flow</text>
+    <circle cx="1035" cy="763" r="41" fill="#08282d"/>
+    <path d="M1018 763H1052M1038 749L1052 763L1038 777" stroke="#86e8cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 901H1130" stroke="#42737b" stroke-width="2"/>
+    <text x="70" y="951" fill="#b1ced1" font-size="24">Built without third-party payment services.</text>
+    <text x="1059" y="951" fill="#86e8cd" font-size="21" font-weight="700">WEB3</text>
+  </g>
+</svg>

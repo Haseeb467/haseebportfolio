@@ -1,4 +1,5 @@
 import { Inter, Space_Grotesk } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import TransitionProvider from "@/components/transitionProvider";
 
@@ -22,6 +23,15 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${inter.variable} ${spaceGrotesk.variable} font-body text-brutalist-black bg-brutalist-white antialiased`}>
         <TransitionProvider>{children}</TransitionProvider>
+        {/* <Script
+          src="http://localhost:3000/widget.js"
+          data-site-key="gGFQFaRCN57bn9eTnnDagEXDm44tfTTT"
+          data-api-base="http://localhost:8000"
+          strategy="afterInteractive"
+        /> */}
+        <Script
+          src="http://localhost:3000/widget.js" data-site-key="gGFQFaRCN57bn9eTnnDagEXDm44tfTTT" data-api-base="http://localhost:8000" data-button-icon-name="robot" data-button-gradient="#FC466B,#5F5D9F"
+        />
       </body>
     </html>
   );

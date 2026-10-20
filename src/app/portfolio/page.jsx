@@ -63,6 +63,47 @@ const items = [
     tech: ["Next.js", "Tailwind CSS", "Responsive UI"],
     imageClassName: "object-cover object-top",
   },
+  {
+    id: 7,
+    color: "bg-gradient-to-br from-[#123a3c] via-[#247575] to-[#d6e9df]",
+    title: "Stone & Frame",
+    desc: "A construction and real-estate demo website showcasing services, selected projects, and the studio's approach. Features a refined visual design, responsive layouts, and a project enquiry form to guide visitors from discovery to contact.",
+    img: "/projects/stone-and-frame.webp",
+    link: "https://construction-demosite.vercel.app/",
+    tech: ["Construction", "Responsive UI", "Service Showcase"],
+    imageClassName: "object-cover object-top",
+  },
+  {
+    id: 8,
+    color: "bg-gradient-to-br from-[#16234c] via-[#35458e] to-[#9cb8ff]",
+    title: "The Wombat Post",
+    desc: "Migrated the old WordPress site's content to a dedicated archive. Built two custom plugins for searching archived content from the new website and automatically transferring posts to the archive once they are six months old.",
+    img: "/projects/wombat-search-top.jpg",
+    archiveImg: "/projects/wombat-archive-results.jpg",
+    link: "https://thewombatpost.com.au/",
+    tech: ["WordPress", "2 Custom Plugins", "Archive Search", "Automation"],
+    imageClassName: "object-cover object-top",
+  },
+  {
+    id: 9,
+    color: "bg-gradient-to-br from-[#281548] via-[#7042a6] to-[#d2baff]",
+    title: "Embeddable Chatbot SaaS",
+    desc: "A self-service SaaS platform that lets users add a chatbot to their own website with a copy-and-paste embed code. Designed for non-technical users, with a simple setup that requires no coding expertise. The project is not live yet.",
+    img: "/projects/chatbot-saas.svg",
+    link: "/projects/chatbot-saas.svg",
+    tech: ["SaaS", "Chatbot", "Embed Code", "No-Code Setup"],
+    imageClassName: "object-contain bg-[#181127]",
+  },
+  {
+    id: 10,
+    color: "bg-gradient-to-br from-[#082f35] via-[#0b6470] to-[#61d4bd]",
+    title: "Web3 Crypto Platform",
+    desc: "Developed a Web3 platform handling cryptocurrency market and investment data, wallet transactions, and end-to-end payment flows. Built custom transaction and payment handling without relying on third-party payment services.",
+    img: "/projects/web3-platform.svg",
+    link: "/projects/web3-platform.svg",
+    tech: ["Web3", "Market Data", "Wallet Transactions", "Custom Payments"],
+    imageClassName: "object-contain bg-[#08282d]",
+  },
 ];
 
 const ProjectCard = ({ item, scrollVelocity }) => {
@@ -74,7 +115,7 @@ const ProjectCard = ({ item, scrollVelocity }) => {
 
         {/* TEXT CONTENT */}
         <div className="flex flex-col items-start gap-6 bg-brutalist-white p-8 md:p-12 border-8 border-brutalist-black shadow-brutalist">
-          <span className="text-3xl md:text-5xl font-heading font-black opacity-20">0{item.id}</span>
+          <span className="text-3xl md:text-5xl font-heading font-black opacity-20">{String(item.id).padStart(2, "0")}</span>
           <h2 className="text-4xl md:text-6xl font-heading font-black text-brutalist-black uppercase tracking-tighter">
             {item.title}
           </h2>
@@ -103,12 +144,35 @@ const ProjectCard = ({ item, scrollVelocity }) => {
           className={item.imageFrame || "relative aspect-video lg:aspect-square border-8 border-brutalist-black shadow-brutalist overflow-hidden"}
           style={{ filter: useTransform(blurValue, v => `blur(${v}px)`) }}
         >
-          <Image
-            src={item.img}
-            alt={item.title}
-            fill
-            className={item.imageClassName || "object-cover"}
-          />
+          {item.archiveImg ? (
+              <div className="absolute inset-0 grid grid-rows-2 bg-brutalist-white">
+                  <div className="relative min-h-0 overflow-hidden border-b-4 border-brutalist-black">
+                      <Image
+                          src={item.img}
+                          alt={`${item.title} website header and search results`}
+                          fill
+                          unoptimized
+                          className="object-cover object-top"
+                      />
+                  </div>
+                  <div className="relative min-h-0 overflow-hidden">
+                      <Image
+                          src={item.archiveImg}
+                          alt={`${item.title} Results from Archive`}
+                          fill
+                          unoptimized
+                          className="object-cover object-top"
+                      />
+                  </div>
+              </div>
+          ) : (
+              <Image
+                src={item.img}
+                alt={item.title}
+                fill
+                className={item.imageClassName || "object-cover"}
+              />
+          )}
         </motion.div>
       </div>
     </div>
@@ -119,7 +183,7 @@ const PortfolioPage = () => {
   const targetRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: targetRef });
 
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-83.333%"]);
+  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-90%"]);
   const scrollVelocity = useVelocity(scrollYProgress);
   const smoothVelocity = useSpring(scrollVelocity, { stiffness: 100, damping: 30 });
 
@@ -188,7 +252,7 @@ const PortfolioPage = () => {
       </section>
 
       {/* HORIZONTAL SCROLL SECTION */}
-      <section ref={targetRef} className="h-[600vh] relative">
+      <section ref={targetRef} className="h-[1000vh] relative">
         <div className="sticky top-0 h-screen flex items-center overflow-hidden">
           <motion.div style={{ x }} className="flex">
             {items.map((item) => (
