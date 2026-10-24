@@ -406,7 +406,7 @@ const BlogPage = () => {
                                                 <span className="font-heading font-black text-xl uppercase">
                                                     END OF FILE // {String(post.id).padStart(2, "0")}
                                                 </span>
-                                                <Link href="#contact" className="brutalist-btn text-lg">
+                                                <Link href="/#contact" className="brutalist-btn text-lg">
                                                     DISCUSS THIS TOPIC
                                                 </Link>
                                             </div>

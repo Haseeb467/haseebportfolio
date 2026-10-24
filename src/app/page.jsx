@@ -1,6 +1,7 @@
 "use client";
 
 import Hero from "@/components/sections/Hero";
+import IntroVideo from "@/components/sections/IntroVideo";
 import About from "@/components/sections/About";
 import Works from "@/components/sections/Works";
 import Contact from "@/components/sections/Contact";
@@ -24,6 +25,7 @@ const Homepage = () => {
       />
 
       <Hero />
+      <IntroVideo />
       <About />
       <Works />
       <Contact />

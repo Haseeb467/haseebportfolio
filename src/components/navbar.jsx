@@ -3,17 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import NavLink from "./navLink";
 import Script from "next/script";
 
 const links = [
-  { url: "#home", title: "Home" },
-  { url: "#about", title: "About" },
-  { url: "#works", title: "Works" },
+  { url: "/#home", title: "Home" },
+  { url: "/#about", title: "About" },
+  { url: "/#works", title: "Works" },
   { url: "/blogs", title: "Blogs" },
-  { url: "#contact", title: "Contact", mobileOnly: true },
+  { url: "/#contact", title: "Contact", mobileOnly: true },
 ];
 
 const socialLinks = [
@@ -33,7 +32,6 @@ const socialLinks = [
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
 
   return (
     <nav className="w-full fixed top-0 z-50 px-4 md:px-12 py-8">
@@ -41,7 +39,8 @@ const Navbar = () => {
         {/* LOGO */}
         <div className="z-50">
           <Link
-            href="#home"
+            href="/#home"
+            onClick={() => setOpen(false)}
             className="flex items-center gap-2 group"
           >
             <div className="bg-brutalist-black p-3 border-2 border-brutalist-black group-hover:bg-brutalist-yellow transition-colors duration-200">
@@ -91,7 +90,7 @@ const Navbar = () => {
             ))}
           </div>
           <Link
-            href="#contact"
+            href="/#contact"
             onClick={() => {
               const confetti = require('canvas-confetti');
               confetti({
