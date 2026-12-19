@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Arial,sans-serif">
+  <rect width="1200" height="760" fill="#133b38"/>
+  <g fill="#aff5cb">
+    <circle cx="83" cy="101" r="12"/>
+    <text x="116" y="112" font-size="31" letter-spacing="4">PYTHON  /  PROJECT OVERVIEW</text>
+    <text x="67" y="275" font-weight="bold" fill="white" font-size="114" letter-spacing="-6">Property matching</text>
+    <text x="72" y="351" font-size="40">For sale   /   For rent</text>
+    <path d="M120 553 H1080" stroke="#aff5cb" stroke-width="6"/>
+    <g transform="translate(70,445)">
+      <rect rx="22" width="320" height="205" fill="#aff5cb"/>
+      <text x="30" y="65" font-size="30" fill="#133b38">01</text>
+      <text x="30" y="157" font-size="46" letter-spacing="-2" font-weight="bold" fill="#133b38">Photos</text>
+    </g>
+    <g transform="translate(440,445)">
+      <rect rx="22" width="320" height="205" fill="#aff5cb"/>
+      <text x="30" y="65" font-size="30" fill="#133b38">02</text>
+      <text x="30" y="157" font-size="46" letter-spacing="-2" font-weight="bold" fill="#133b38">Description</text>
+    </g>
+    <g transform="translate(810,445)">
+      <rect rx="22" width="320" height="205" fill="#aff5cb"/>
+      <text x="30" y="65" font-size="30" fill="#133b38">03</text>
+      <text x="30" y="157" font-size="46" letter-spacing="-2" font-weight="bold" fill="#133b38">Details</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,187 @@
+.work-page {
+  --ink:#0e0e0e;
+  --paper:#f4f2ef;
+  --accent:#ff501e;
+  --mono:ui-monospace,Consolas,monospace;
+  --line:#1010101b;
+  color:var(--ink);
+  background:var(--paper);
+}
+.catalogue {
+  container-type:inline-size;
+  font-family:"Footer Inter",Inter,sans-serif;
+  letter-spacing:-.025em;
+  padding-bottom:clamp(5rem,10vw,12rem);
+}
+.work-intro {
+  display:grid;
+  grid-template-columns:1fr 34.3%;
+  align-items:end;
+  padding-block:6.7cqw 5cqw;
+  border-bottom:1.5px solid;
+}
+.work-title { display:flex; align-items:start; }
+.work-title h1 {
+  font:650 18.25cqw/.76 "Footer Inter",Inter,sans-serif;
+  letter-spacing:-.106em;
+  margin:0 0 0 -.053em;
+  overflow-wrap:normal;
+}
+#result-count {
+  margin-left:.2em;
+  font:550 clamp(.9rem,1.42cqw,1.75rem)/1.15 var(--mono);
+  letter-spacing:-.055em;
+  color:#716b63;
+}
+.work-summary p { font-size:clamp(1rem,1.46cqw,1.65rem); line-height:1.5; letter-spacing:-.023em; }
+.work-summary .text-link { font-weight:550; font-size:clamp(.9rem,1.2cqw,1.45rem); min-height:0; margin-top:1.45em; text-underline-offset:.4em; }
+.work-tools {
+  display:flex;
+  gap:1.6em;
+  align-items:start;
+  justify-content:space-between;
+  margin:1.45cqw 0 3.5cqw;
+  font-size:clamp(.8rem,1.08cqw,1.22rem);
+}
+.work-tools .tech-list { gap:.46em; margin:0; max-width:79%; }
+.filter-label { display:flex; align-items:center; padding-right:1.15em; color:#746d66; font:500 .92em/1.2 var(--mono); }
+.work-tools .tech-chip {
+  min-height:3em;
+  background:transparent;
+  color:#282622;
+  border:1px solid var(--line);
+  gap:.57em;
+  padding:.7em 1.12em;
+  font:550 1em/1.15 "Footer Inter",Inter,sans-serif;
+  letter-spacing:-.025em;
+}
+.work-tools .tech-chip img { width:1.12em; height:1.12em; }
+.work-tools small { align-self:start; color:#716a61; font:500 .78em/1.22 var(--mono); }
+.work-tools .tech-chip:hover { background:#fff; translate:none; border-color:#0003; }
+.work-tools .tech-chip:hover img { filter:none; }
+.work-tools .tech-chip[aria-current] { background:var(--ink); color:white; }
+.work-tools .tech-chip[aria-current] img { filter:invert(1); }
+.work-tools .tech-chip[aria-current] small { color:#ddd; }
+.layout-switch { flex:none; display:flex; border-radius:4rem; padding:.28em; border:1px solid var(--line); background:white; }
+.layout-switch button {
+  display:flex;
+  align-items:center;
+  gap:.6em;
+  padding:.72em 1.1em;
+  font:560 .93em/1.1 "Footer Inter",Inter,sans-serif;
+  letter-spacing:-.025em;
+  color:inherit;
+  background:none;
+  border:0;
+  border-radius:4rem;
+  cursor:pointer;
+  transition:background-color .25s,color .25s;
+}
+.layout-switch svg { width:.95em; height:.95em; fill:currentColor; }
+.layout-switch button:hover { background:var(--paper); }
+.layout-switch button[aria-pressed="true"] { background:var(--ink); color:white; }
+.work-results[data-layout="grid"] {
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  align-items:start;
+  gap:5.2cqw 1.4cqw;
+}
+.work-tile { display:block; min-width:0; }
+.tile-cover {
+  display:block;
+  container-type:size;
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  border-radius:clamp(.9rem,1.55cqw,1.85rem);
+  background:#e6ded4;
+}
+/* Each five visible projects form two staggered pairs and a wide feature. */
+@container (min-width:700px) {
+  [data-layout="grid"] .work-tile:nth-child(5n+1 of :not([hidden])) { grid-column:1/span 7; }
+  [data-layout="grid"] .work-tile:nth-child(5n+2 of :not([hidden])) { grid-column:9/span 4; margin-top:7.3cqw; }
+  [data-layout="grid"] .work-tile:nth-child(5n+3 of :not([hidden])) { grid-column:2/span 4; }
+  [data-layout="grid"] .work-tile:nth-child(5n+4 of :not([hidden])) { grid-column:7/span 6; margin-top:9.4cqw; }
+  [data-layout="grid"] .work-tile:nth-child(5n of :not([hidden])) { grid-column:4/span 6; }
+  [data-layout="grid"] .work-tile:nth-child(5n+2 of :not([hidden])) .tile-cover,
+  [data-layout="grid"] .work-tile:nth-child(5n+3 of :not([hidden])) .tile-cover { aspect-ratio:1; }
+  [data-layout="grid"] .work-tile:nth-child(5n+4 of :not([hidden])) .tile-cover { aspect-ratio:5/4; }
+  [data-layout="grid"] .work-tile:nth-child(5n of :not([hidden])) .tile-cover { aspect-ratio:16/9; }
+  [data-layout="grid"] .work-tile:nth-child(5n+3 of :not([hidden])):nth-last-child(1 of :not([hidden])),
+  [data-layout="grid"] .work-tile:nth-child(5n+1 of :not([hidden])):nth-last-child(1 of :not([hidden])) { grid-column:3/span 8; }
+  [data-layout="grid"] .work-tile:nth-child(5n+3 of :not([hidden])):nth-last-child(1 of :not([hidden])) .tile-cover { aspect-ratio:16/9; }
+}
+
+/* The scene keeps a fixed aspect ratio so the screenshot stays inside its bezel. */
+.tile-scene {
+  --ratio:1.333333;
+  position:absolute;
+  left:50%;
+  top:50%;
+  translate:-50% -50%;
+  width:max(101cqw,calc(101cqh * var(--ratio)));
+  aspect-ratio:var(--ratio);
+  background-size:200% 200%;
+  transition:transform .8s var(--ease);
+}
+.frame-2 { background-position:100% 0; }
+.frame-3 { background-position:0 100%; }
+.frame-4 { background-position:100% 100%; }
+.scene-1 { background-image:url("/assets/work/scene-1.webp"); --top:34.8%; --side:26.7%; --bottom:26.3%; }
+.scene-1:is(.frame-3,.frame-4) { --top:29.2%; --side:26.7%; --bottom:31.9%; }
+.scene-2 { background-image:url("/assets/work/scene-2.webp"); --top:27%; --side:22.6%; --bottom:29.6%; }
+.scene-2:is(.frame-3,.frame-4) { --top:26.7%; --side:22.6%; --bottom:30.2%; }
+.scene-3 { background-image:url("/assets/work/scene-3.webp"); --top:30.7%; --side:25.7%; --bottom:29.1%; }
+.scene-3:is(.frame-3,.frame-4) { --top:30.5%; --side:25.7%; --bottom:29%; }
+.scene-4 { --ratio:1.77683; background:url("/assets/work/scene-4.webp") center/cover; --top:17.9%; --side:22.5%; --bottom:33%; }
+.tile-scene img {
+  position:absolute;
+  left:var(--side);
+  top:var(--top);
+  width:calc(100% - 2 * var(--side));
+  height:calc(100% - var(--top) - var(--bottom));
+  max-width:none;
+  object-fit:cover;
+  object-position:top center;
+  border-radius:1%;
+}
+.work-tile:is(:hover,:focus-visible) .tile-scene { transform:scale(1.045); }
+.tile-copy :is(h2,h3) { font:600 clamp(1.15rem,1.88cqw,2.15rem)/1.2 "Footer Inter",Inter,sans-serif; letter-spacing:-.055em; }
+.work-tile .tile-copy { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:.55em 1em; padding:1.2cqw .2em 0; }
+.work-tile .tile-copy small { font:500 clamp(.72rem,1.03cqw,1.16rem)/1.4 var(--mono); color:#706b65; }
+.work-tile .tile-copy span { grid-column:1/-1; margin:0; color:#242220; font-size:clamp(.88rem,1.22cqw,1.42rem); line-height:1.4; }
+.work-tile .tile-copy b { font-weight:550; color:#e34413; }
+[data-layout="grid"] .tile-action { display:none; }
+[data-layout="index"] { border-top:1px solid; }
+[data-layout="index"] .work-tile {
+  display:grid;
+  grid-template-columns:clamp(5rem,10cqw,12rem) 1fr auto;
+  align-items:center;
+  gap:2cqw;
+  padding:1.25em 0;
+  border-bottom:1px solid var(--line);
+}
+[data-layout="index"] .tile-cover { aspect-ratio:1.55; border-radius:.6rem; }
+[data-layout="index"] .tile-copy { grid-template-columns:1fr 23%; padding:0; }
+[data-layout="index"] .work-tile:hover h2 { color:#bd380e; }
+@container (max-width:699.99px) {
+  .work-intro { grid-template-columns:1fr; gap:2.1rem; padding:3rem 0 2rem; }
+  .work-title h1 { font-size:32cqw; }
+  .work-summary { max-width:40ch; }
+  .work-summary .text-link { margin-top:1em; }
+  .work-tools { position:relative; flex-direction:column-reverse; align-items:end; gap:1em; margin:1rem 0 2.3rem; }
+  .work-tools .tech-list { max-width:100%; }
+  .work-tools:has(.layout-switch[hidden]) .tech-list { padding-top:4em; }
+  .filter-label { position:absolute; top:1.05em; left:0; }
+  .work-tools .tech-chip { padding:.7em .83em; }
+  .work-results[data-layout="grid"] { grid-template-columns:1fr; gap:2.5rem; }
+  .work-tile .tile-copy { padding-top:.8rem; gap:.3rem .8rem; }
+  [data-layout="grid"] .work-tile:nth-child(even of :not([hidden])) .tile-cover { aspect-ratio:1.18; }
+  [data-layout="index"] .work-tile { gap:1em; }
+  [data-layout="index"] .tile-copy { display:block; }
+  [data-layout="index"] .tile-copy small { display:none; }
+  [data-layout="index"] .tile-copy h2 { font-size:1rem; }
+  [data-layout="index"] .tile-copy span { font-size:.8rem; margin-top:.35em; }
+  [data-layout="index"] .tile-action { font-size:.9rem; }
+}

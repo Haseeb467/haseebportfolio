@@ -1,0 +1,139 @@
+/*
+ * From Uiverse.io by Nawsome - https://uiverse.io/Nawsome/slimy-tiger-93
+ * MIT License, Copyright (c) Nawsome
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+.portfolio-loader {
+  --lens-radius: clamp(90px, 10vmin, 112px);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  cursor: progress;
+}
+.portfolio-loader[open] { display: grid; place-items: center; }
+.portfolio-loader::backdrop { background: transparent; }
+html:has(.portfolio-loader[open]) { overflow: hidden; }
+
+/* Frost the page around the clearer centre of the drop. */
+.portfolio-loader::before,
+.portfolio-loader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.portfolio-loader::before {
+  background: rgb(245 243 239 / 42%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  mask-image: radial-gradient(circle, transparent calc(var(--lens-radius) - 3px), black var(--lens-radius));
+}
+.portfolio-loader::after {
+  width: calc(2 * var(--lens-radius));
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 75%);
+  background:
+    radial-gradient(ellipse 34% 15% at 38% 10%, #ffffffa6, transparent 100%),
+    radial-gradient(ellipse 28% 12% at 65% 92%, #ffffff80, transparent 100%),
+    radial-gradient(circle at 50% 46%, #ffffff69 32%, #ffffff30 58%, #ffffff80 73%);
+  -webkit-backdrop-filter: blur(3px) saturate(120%);
+  backdrop-filter: blur(3px) saturate(120%);
+  box-shadow:
+    inset 3px 5px 8px #ffffffbf,
+    inset -4px -6px 12px #50250826,
+    inset 0 -2px 4px #ffffffcf,
+    0 3px 6px #361a0714,
+    0 18px 40px #361a071c;
+}
+
+.portfolio-spinner {
+  --square: 26px;
+  --offset: 30px;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 4px #823b0033);
+  width: calc(3 * var(--offset) + var(--square));
+  height: calc(2 * var(--offset) + var(--square));
+}
+
+.portfolio-spinner > div {
+  position: absolute;
+  top: var(--offset);
+  left: 0;
+  width: var(--square);
+  height: var(--square);
+  background: darkorange;
+  border-radius: 2px;
+  animation: var(--path) 2.4s .2s ease-in-out infinite,
+             portfolio-square-in .4s var(--start, .1s) ease-out both;
+}
+
+.portfolio-spinner > div:nth-child(1) { --path: portfolio-square-1; top: 0; }
+.portfolio-spinner > div:nth-child(2) { --path: portfolio-square-2; }
+.portfolio-spinner > div:nth-child(3) { --path: portfolio-square-3; --start: .2s; left: var(--offset); }
+.portfolio-spinner > div:nth-child(4) { --path: portfolio-square-4; --start: .3s; left: calc(2 * var(--offset)); }
+.portfolio-spinner > div:nth-child(5) { --path: portfolio-square-5; --start: .4s; left: calc(3 * var(--offset)); }
+
+@keyframes portfolio-square-1 {
+  0% { translate: 0 0; }
+  8.333%, 100% { translate: 0 var(--offset); }
+}
+@keyframes portfolio-square-2 {
+  0% { translate: 0 0; }
+  8.333% { translate: 0 var(--offset); }
+  16.67% { translate: var(--offset) var(--offset); }
+  25%, 83.33% { translate: var(--offset) 0; }
+  91.67% { translate: var(--offset) calc(-1 * var(--offset)); }
+  100% { translate: 0 calc(-1 * var(--offset)); }
+}
+@keyframes portfolio-square-3 {
+  0%, 16.67%, 91.67%, 100% { translate: 0 0; }
+  25% { translate: 0 calc(-1 * var(--offset)); }
+  33.33% { translate: var(--offset) calc(-1 * var(--offset)); }
+  41.67%, 66.67% { translate: var(--offset) 0; }
+  75% { translate: var(--offset) var(--offset); }
+  83.33% { translate: 0 var(--offset); }
+}
+@keyframes portfolio-square-4 {
+  0%, 33.33% { translate: 0 0; }
+  41.67% { translate: 0 var(--offset); }
+  50% { translate: var(--offset) var(--offset); }
+  58.33%, 100% { translate: var(--offset) 0; }
+}
+@keyframes portfolio-square-5 {
+  0%, 50% { translate: 0 0; }
+  58.33% { translate: 0 calc(-1 * var(--offset)); }
+  66.67% { translate: calc(-1 * var(--offset)) calc(-1 * var(--offset)); }
+  75%, 100% { translate: calc(-1 * var(--offset)) 0; }
+}
+@keyframes portfolio-square-in {
+  from { transform: scale(.75); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

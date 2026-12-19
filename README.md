@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Haseeb Maqsood Portfolio
 
-## Getting Started
+This is a standalone Next.js App Router application. It uses React, TypeScript, Tailwind CSS, Lenis, and Nodemailer. The previous HTML project can stay in its own folder.
 
-First, run the development server:
+## Local development
 
-```bash
+Use Node.js 22.16 or newer. In this directory run
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [the development site](http://localhost:3001). The development port is 3001 so the original server can run on 3000. Stop any existing preview on 3001 first.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Production
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```sh
+npm test
+npm run typecheck
+npm run build
+npm start
+```
 
-## Learn More
+The production server defaults to port 3000 and honors PORT. To preview on another port use `npm start -- -p 3001`. Use Node hosting with outbound SMTP support. The form and filtered work page require the server.
 
-To learn more about Next.js, take a look at the following resources:
+## Email
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The server reads GMAIL_USER and GMAIL_APP_PASSWORD from private environment variables. On this computer the existing settings at `~/.config/haseeb-portfolio/.env` are used if neither variable is set. For a separate setup copy .env.example to .env.local, fill in both values, and restart the server. On a hosting provider set both variables privately in the project settings. Keep credentials out of public assets and client code.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+The contact API uses Gmail SMTP on port 465 and returns success only after SMTP acceptance. The test suite mocks SMTP. A local limit of five attempts per ten minutes is applied per process. On Vercel the limit uses the forwarded client IP. For other hosts behind a trusted reverse proxy that overwrites X-Forwarded-For, set TRUST_PROXY=1 to use the forwarded address. Configure rate limiting at the edge for multiple instances.
 
-## Deploy on Vercel
+## Where to edit
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- `app/` contains the pages, metadata and the contact POST route.
+- `lib/projects.ts` provides 13 portfolio case studies and two Python projects for `/works/[slug]`.
+- `components/catalogue.tsx` contains the grid, index, filter tags and previews. The home page displays five cards from `components/featured-work.tsx`.
+- `components/writing/` contains the articles listed in `app/writing/[slug]/page.tsx`.
+- `components/header.tsx` and `components/site-page.tsx` provide the shared navigation and footers.
+- `styles/` contains the original theme and the Tailwind entry point for the sticky work stack.
+- `public/assets/` contains the original images, videos, fonts and CV.
+- `next.config.mjs` redirects the old HTML links, including case studies and articles.
