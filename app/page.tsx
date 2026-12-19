@@ -20,7 +20,7 @@ export default function Page() {
           <div className="hero-stage" data-parallax="">
             <a className="hero-brand" href="#top">
               <span>
-                <img src="/assets/profile/haseeb-620.webp" alt="" />
+                <img src="/assets/profile/haseeb-tan-jacket.webp" width="1122" height="1402" alt="" />
               </span>
               Haseeb
             </a>

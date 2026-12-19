@@ -1543,7 +1543,7 @@ button { cursor: pointer; }
   overflow: hidden;
   box-shadow: 0 4px 12px #74381133;
 }
-.hero-brand img { width: 100%; transform: scale(3.2); transform-origin: 50% 17%; }
+.hero-brand img { width: 100%; transform: scale(1.75); transform-origin: top center; }
 .name-frame {
   position: absolute;
   top: 15%;
