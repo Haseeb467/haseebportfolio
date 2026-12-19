@@ -674,45 +674,110 @@ a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-off
   font: 700 clamp(2.6rem, 6.35vw, 6.3rem)/.98 var(--headline);
   letter-spacing: -.076em;
 }
-.faq-intro p { color: var(--muted); line-height: 1.55; margin-top: 1rem; max-width: 25rem; }
-.faq-list { border-top: 1px solid var(--line); }
-.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-intro .word-mask:last-child > span::after { content: "."; color: #ff501e; }
+.faq-intro p { color: var(--muted); line-height: 1.6; margin-top: 1.4rem; }
+.faq a {
+  color: var(--rust);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+}
+.faq a:hover { text-decoration-thickness: 2px; }
+.faq-intro a { display: inline-block; font: 700 1.04em var(--headline); }
+.faq-list {
+  --number-width: clamp(2.1rem, 3.5vw, 4rem);
+  --toggle-size: clamp(2rem, 2.45vw, 2.6rem);
+  --expand: 360ms cubic-bezier(.25,.8,.25,1);
+  counter-reset: question;
+  border-top: 1px solid var(--line);
+}
+.faq-list details {
+  counter-increment: question;
+  border-bottom: 1px solid var(--line);
+}
 .faq-list summary {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: var(--number-width) 1fr auto;
   align-items: center;
-  gap: 1rem;
-  min-height: 3.5rem;
-  padding: .6rem .1rem;
+  min-height: clamp(4.25rem, 5.3vw, 5.8rem);
+  padding-block: 1rem;
   cursor: pointer;
-  font: 700 1.03rem/1.35 var(--headline);
+  font: 700 clamp(1.05rem, 1.4vw, 1.55rem)/1.28 var(--headline);
+  letter-spacing: -.035em;
+  text-wrap: balance;
   list-style: none;
+  transition: color .18s ease;
 }
 .faq-list summary::-webkit-details-marker { display: none; }
-.faq-list summary::after {
-  content: "+";
-  color: var(--rust);
-  flex: none;
+.faq-list summary::before {
+  content: counter(question, decimal-leading-zero) / "";
+  font: 500 .82rem/1 ui-monospace, Consolas, monospace;
+  color: var(--muted);
+}
+.faq-list summary span {
+  width: var(--toggle-size);
+  aspect-ratio: 1;
+  margin-left: 1rem;
   display: grid;
   place-items: center;
-  width: 1.6rem;
-  aspect-ratio: 1;
-  border: 1px solid #ccab95;
+  border: 1px solid #c9bdb1;
   border-radius: 50%;
-  font: 400 1.07rem/1 Inter, sans-serif;
+  transition: background-color .22s, border-color .22s, color .22s;
 }
-.faq-list details[open] summary::after {
-  content: "−";
-  color: #fff9ef;
-  background: var(--rust);
+.faq-list summary span::before, .faq-list summary span::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 44%;
+  height: 2px;
+  background: currentColor;
+  transition: transform .28s var(--ease);
+}
+.faq-list summary span::after { transform: rotate(90deg); }
+.faq-list details[open] summary span::after { transform: rotate(0); }
+.faq-list details[open] summary, .faq-list details[open] summary::before { color: var(--rust); }
+.faq-list details[open] summary span {
+  color: white;
   border-color: var(--rust);
+  background: var(--rust);
+}
+.faq-list summary:focus-visible { outline: none; }
+.faq-list summary:focus-visible span { outline: 2px solid var(--rust); outline-offset: 3px; }
+@media (hover: hover) {
+  .faq-list summary:hover { color: var(--rust); }
+  .faq-list summary:hover span { border-color: var(--rust); }
 }
 .faq-list details > p {
-  padding: 0 2.1rem .95rem .1rem;
+  margin: 0 calc(var(--toggle-size) + 1rem) 1.5rem var(--number-width);
+  font-size: clamp(.98rem, 1.08vw, 1.18rem);
   color: var(--muted);
-  line-height: 1.58;
+  line-height: 1.65;
+  text-wrap: pretty;
 }
-.faq-list details[open] > p { animation: lift-in .33s var(--ease) both; }
+/* Keep the answer rendered through the collapse, including when switching questions. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .faq-list details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      overflow: clip;
+      opacity: 0;
+      transition: grid-template-rows var(--expand), padding-bottom var(--expand),
+        opacity .2s ease, content-visibility var(--expand) allow-discrete;
+    }
+    .faq-list details[open]::details-content {
+      grid-template-rows: 1fr;
+      padding-bottom: 1.5rem;
+      opacity: 1;
+    }
+    .faq-list details > p { min-height: 0; margin-bottom: 0; }
+  }
+}
+@media (max-width: 800px) {
+  .faq { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .faq h2 { font-size: clamp(3rem, 10vw, 4.5rem); }
+  .faq-intro p { margin-top: 1rem; }
+  .faq-list details > p { margin-right: .5rem; }
+}
 
 .closing {
   display: grid;
@@ -815,7 +880,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-off
   .about-copy p { max-width: 42em; margin-top: 1.5rem; font-size: clamp(1.03rem, 3.25cqw, 1.3rem); }
 }
 @media (max-width: 550px) {
-  .process-grid, .profile-grid, .faq, .closing { grid-template-columns: minmax(0,1fr); }
+  .process-grid, .profile-grid, .closing { grid-template-columns: minmax(0,1fr); }
   .statement-detail { grid-template-columns: minmax(0,1fr); }
   .development .section-head { grid-template-columns: 1fr; margin-bottom: 1rem; }
   .development .section-head h2 { font-size: 9.8vw; }

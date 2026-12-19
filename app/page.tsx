@@ -688,46 +688,48 @@ export default function Page() {
             <h2 id="faq-title" data-split="" aria-label="Questions, answered">
               <Words>{"Questions, answered"}</Words>
             </h2>
-            <p data-reveal="">How I approach a build and what you can explore on this site.</p>
+            <p data-reveal="">
+              Have another question? <Link href="/contact">Ask me directly <span aria-hidden="true">↗</span></Link>
+            </p>
           </div>
           <div className="faq-list" data-reveal="">
             <details name="portfolio-faq" open>
-              <summary>What kind of work do you do?</summary>
+              <summary>What kind of work do you do?<span aria-hidden="true" /></summary>
               <p>
                 I build web applications from the interface to the database. I also develop voice agents
                 and chat assistants that can use APIs to complete tasks.
               </p>
             </details>
             <details name="portfolio-faq">
-              <summary>How do you approach a new project?</summary>
+              <summary>How do you approach a new project?<span aria-hidden="true" /></summary>
               <p>
                 We pick one task a user needs to complete. I map the screens, data and API calls it
                 takes, then we decide where an AI agent could help.
               </p>
             </details>
             <details name="portfolio-faq">
-              <summary>Where can I see screenshots and demos?</summary>
+              <summary>Where can I see screenshots and demos?<span aria-hidden="true" /></summary>
               <p>
-                Open a project card for screenshots, demos and available project links. Entries marked
+                Open a project in <Link href="/works">Works</Link> for screenshots, demos and links. Entries marked
                 Demo are demonstration sites. The embeddable chatbot is still unreleased.
               </p>
             </details>
             <details name="portfolio-faq">
-              <summary>What can an AI agent do in my app?</summary>
+              <summary>What can an AI agent do in my app?<span aria-hidden="true" /></summary>
               <p>
                 An agent can take an enquiry by phone, record an expense or set a reminder. We define
                 which tools it can use and when it should ask for confirmation.
               </p>
             </details>
             <details name="portfolio-faq">
-              <summary>How does the site handle animation?</summary>
+              <summary>How does the site handle animation?<span aria-hidden="true" /></summary>
               <p>
                 Text and project cards reveal as they come into view. On devices set to reduce motion,
                 the content displays without those transitions.
               </p>
             </details>
             <details name="portfolio-faq">
-              <summary>What helps define a project’s scope?</summary>
+              <summary>What helps define a project’s scope?<span aria-hidden="true" /></summary>
               <p>
                 A few sentences about its purpose, intended audience, essential features and any existing
                 content or design assets are a good starting point.
