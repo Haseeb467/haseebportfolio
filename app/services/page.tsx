@@ -1,20 +1,19 @@
 import SitePage from "@/components/site-page";
+import JsonLd from "@/components/json-ld";
 import Link from "next/link";
 import { Words } from "@/components/words";
-export const metadata = {
+import { servicesGraph } from "@/lib/seo";
+import { SERVICE_FAQS, pageMetadata } from "@/lib/site";
+export const metadata = pageMetadata({
   title: "Services | Haseeb Maqsood",
   description:
     "Full-stack development and AI engineering by Haseeb Maqsood. Explore web apps, backend APIs, voice agents and online stores.",
-  openGraph: {
-    type: "website",
-    title: "Services | Haseeb Maqsood",
-    description:
-      "Full-stack development and AI engineering by Haseeb Maqsood. Explore web apps, backend APIs, voice agents and online stores.",
-  },
-};
+  path: "/services",
+});
 export default function Page() {
   return (
     <SitePage className="services-page">
+      <JsonLd data={servicesGraph(SERVICE_FAQS)} />
       <main id="main" className="inner-page section-wrap">
         <section className="service-lead" aria-labelledby="services-title">
           <h1 id="services-title" data-reveal="">
@@ -70,12 +69,22 @@ export default function Page() {
               aria-hidden="false"
             >
               <div className="service-phone">
-                <img src="/assets/services/auto-skin-wraps-mobile.jpg" alt="" decoding="async" />
+                <img
+                  src="/assets/services/auto-skin-wraps-mobile.jpg"
+                  width="390"
+                  height="820"
+                  alt="Auto Skin Wraps mobile website view"
+                  fetchPriority="high"
+                  decoding="async"
+                />
               </div>
               <img
                 className="service-desktop"
                 src="/assets/work/auto-skin-wraps-detail-1.webp"
+                width="486"
+                height="3100"
                 alt="Auto Skin Wraps on mobile and desktop"
+                fetchPriority="high"
                 decoding="async"
               />
             </div>
@@ -85,12 +94,22 @@ export default function Page() {
               aria-hidden="true"
             >
               <div className="service-phone">
-                <img src="/assets/services/rudan-roofing-mobile.jpg" alt="" decoding="async" />
+                <img
+                  src="/assets/services/rudan-roofing-mobile.jpg"
+                  width="390"
+                  height="820"
+                  alt="Rudan Roofing mobile website view"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <img
                 className="service-desktop"
                 src="/assets/work/rudan-roofing-detail-1.webp"
+                width="802"
+                height="3100"
                 alt="Rudan Roofing on mobile and desktop"
+                loading="lazy"
                 decoding="async"
               />
             </div>
@@ -100,12 +119,22 @@ export default function Page() {
               aria-hidden="true"
             >
               <div className="service-phone">
-                <img src="/assets/services/wombat-post-mobile.jpg" alt="" decoding="async" />
+                <img
+                  src="/assets/services/wombat-post-mobile.jpg"
+                  width="390"
+                  height="820"
+                  alt="The Wombat Post mobile website view"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <img
                 className="service-desktop"
                 src="/assets/work/wombat-post-detail-2.webp"
+                width="1200"
+                height="1200"
                 alt="The Wombat Post on mobile and desktop"
+                loading="lazy"
                 decoding="async"
               />
             </div>
@@ -115,12 +144,22 @@ export default function Page() {
               aria-hidden="true"
             >
               <div className="service-phone">
-                <img src="/assets/services/ai-voice-agent-mobile.jpg" alt="" decoding="async" />
+                <img
+                  src="/assets/services/ai-voice-agent-mobile.jpg"
+                  width="390"
+                  height="820"
+                  alt="Dutch AI Voice Agent mobile website view"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <img
                 className="service-desktop"
                 src="/assets/work/ai-voice-agent-detail-1.webp"
+                width="668"
+                height="3100"
                 alt="Dutch AI Voice Agent on mobile and desktop"
+                loading="lazy"
                 decoding="async"
               />
             </div>
@@ -130,12 +169,22 @@ export default function Page() {
               aria-hidden="true"
             >
               <div className="service-phone commerce-phone">
-                <img src="/assets/work/nextjs-commerce.webp" alt="" decoding="async" />
+                <img
+                  src="/assets/work/nextjs-commerce.webp"
+                  width="1260"
+                  height="1276"
+                  alt="Next.js Commerce mobile storefront view"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <img
                 className="service-desktop"
                 src="/assets/work/nextjs-commerce.webp"
+                width="1260"
+                height="1276"
                 alt="Next.js Commerce on mobile and desktop"
+                loading="lazy"
                 decoding="async"
               />
             </div>
@@ -349,49 +398,105 @@ export default function Page() {
           </div>
           <nav className="platform-rows" aria-label="View work by technology">
             <Link href="/works?tech=nextdotjs" data-groups="sites stores custom">
-              <img src="/assets/nextdotjs.svg" width="32" height="32" alt="" />
+              <img
+                src="/assets/nextdotjs.svg"
+                width="32"
+                height="32"
+                alt="Next.js icon"
+                loading="lazy"
+                decoding="async"
+              />
               <strong>Next.js</strong>
               <span>Fast business sites, product catalogues and apps with live data.</span>
               <small>5 in the portfolio</small>
             </Link>
             <Link href="/works?tech=react" data-groups="sites custom">
-              <img src="/assets/react.svg" width="32" height="32" alt="" />
+              <img
+                src="/assets/react.svg"
+                width="32"
+                height="32"
+                alt="React icon"
+                loading="lazy"
+                decoding="async"
+              />
               <strong>React</strong>
               <span>Interactive forms and dashboards that update as you work.</span>
               <small>3 in the portfolio</small>
             </Link>
             <Link href="/works?tech=wordpress" data-groups="sites">
-              <img src="/assets/wordpress.svg" width="32" height="32" alt="" />
+              <img
+                src="/assets/wordpress.svg"
+                width="32"
+                height="32"
+                alt="WordPress icon"
+                loading="lazy"
+                decoding="async"
+              />
               <strong>WordPress</strong>
               <span>Service pages and searchable archives your team can edit.</span>
               <small>2 in the portfolio</small>
             </Link>
             <Link href="/works?tech=python" data-groups="custom">
-              <img src="/assets/python.svg" width="32" height="32" alt="" />
+              <img
+                src="/assets/python.svg"
+                width="32"
+                height="32"
+                alt="Python icon"
+                loading="lazy"
+                decoding="async"
+              />
               <strong>Python</strong>
               <span>APIs, data processing and assistants that automate repetitive tasks.</span>
               <small>2 on GitHub</small>
             </Link>
             <Link href="/works?tech=langgraph" data-groups="custom">
-              <img src="/assets/langgraph.svg" width="32" height="32" alt="" />
+              <img
+                src="/assets/langgraph.svg"
+                width="32"
+                height="32"
+                alt="LangGraph icon"
+                loading="lazy"
+                decoding="async"
+              />
               <strong>LangGraph</strong>
               <span>AI workflows that keep track of a conversation across several steps.</span>
               <small>3 related projects</small>
             </Link>
             <Link href="/works?tech=shopify" data-groups="stores">
-              <img src="/assets/shopify.svg" width="32" height="32" alt="" />
+              <img
+                src="/assets/shopify.svg"
+                width="32"
+                height="32"
+                alt="Shopify icon"
+                loading="lazy"
+                decoding="async"
+              />
               <strong>Shopify</strong>
               <span>An online store with one place to manage products, orders and payments.</span>
               <small>1 related project</small>
             </Link>
             <Link href="/works?tech=nodedotjs" data-groups="stores custom">
-              <img src="/assets/nodedotjs.svg" width="32" height="32" alt="" />
+              <img
+                src="/assets/nodedotjs.svg"
+                width="32"
+                height="32"
+                alt="Node.js icon"
+                loading="lazy"
+                decoding="async"
+              />
               <strong>Node.js</strong>
               <span>Server-side logic for accounts, payments and webhooks.</span>
               <small>1 in the portfolio</small>
             </Link>
             <Link href="/works?tech=mongodb" data-groups="custom">
-              <img src="/assets/mongodb.svg" width="32" height="32" alt="" />
+              <img
+                src="/assets/mongodb.svg"
+                width="32"
+                height="32"
+                alt="MongoDB icon"
+                loading="lazy"
+                decoding="async"
+              />
               <strong>MongoDB</strong>
               <span>Storage for customer profiles, chat history and app records.</span>
               <small>3 in the portfolio</small>

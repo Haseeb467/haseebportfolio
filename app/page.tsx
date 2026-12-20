@@ -1,26 +1,30 @@
 import SitePage from "@/components/site-page";
 import FeaturedWork from "@/components/featured-work";
+import JsonLd from "@/components/json-ld";
 import Link from "next/link";
 import { Words } from "@/components/words";
-export const metadata = {
+import { homeGraph } from "@/lib/seo";
+import { HOME_FAQS, SITE_DESCRIPTION, pageMetadata } from "@/lib/site";
+export const metadata = pageMetadata({
   title: "Haseeb Maqsood | Full-Stack Developer & AI Engineer",
-  description:
-    "Haseeb Maqsood is a full-stack developer and AI engineer building web apps, backend APIs and AI agents for voice and chat.",
-  openGraph: {
-    type: "website",
-    title: "Haseeb Maqsood | Full-Stack Developer & AI Engineer",
-    description: "Explore Haseeb Maqsood’s full-stack applications, backend integrations and AI agents.",
-  },
-};
+  description: SITE_DESCRIPTION,
+  path: "/",
+});
 export default function Page() {
   return (
     <SitePage className="home">
+      <JsonLd data={homeGraph(HOME_FAQS)} />
       <main id="main">
         <section className="hero" id="top" aria-labelledby="hero-title">
           <div className="hero-stage" data-parallax="">
             <a className="hero-brand" href="#top">
               <span>
-                <img src="/assets/profile/haseeb-tan-jacket.webp" width="1122" height="1402" alt="" />
+                <img
+                  src="/assets/profile/haseeb-tan-jacket.webp"
+                  width="1122"
+                  height="1402"
+                  alt="Haseeb Maqsood portrait"
+                />
               </span>
               Haseeb
             </a>
@@ -44,6 +48,8 @@ export default function Page() {
               <img
                 className="moving-art"
                 src="/assets/profile/haseeb-comic-wide.png"
+                width="1122"
+                height="1402"
                 alt="Illustration of Haseeb Maqsood in glasses and a tan jacket"
                 fetchPriority="high"
               />
@@ -62,10 +68,25 @@ export default function Page() {
                 Get in touch
               </Link>
               <Link className="hero-collection" href="/works">
-                <span aria-hidden="true">
-                  <img src="/assets/work/clean-slate.webp" alt="" />
-                  <img src="/assets/work/wispwish.webp" alt="" />
-                  <img src="/assets/work/rudan-roofing.webp" alt="" />
+                <span>
+                  <img
+                    src="/assets/work/clean-slate.webp"
+                    width="1260"
+                    height="1260"
+                    alt="Clean Slate Co. project preview"
+                  />
+                  <img
+                    src="/assets/work/wispwish.webp"
+                    width="1260"
+                    height="1166"
+                    alt="WispWish AI project preview"
+                  />
+                  <img
+                    src="/assets/work/rudan-roofing.webp"
+                    width="1260"
+                    height="1260"
+                    alt="Rudan Roofing project preview"
+                  />
                 </span>
                 Explore all 13 projects
               </Link>
@@ -104,7 +125,7 @@ export default function Page() {
                 className="eyebrow pdf-link"
                 href="/assets/profile/Haseeb-Maqsood-CV.pdf?v=a7675e3c20"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
               >
                 View PDF · 2 pages
               </a>
@@ -126,35 +147,91 @@ export default function Page() {
           </h2>
           <nav className="tech-list" aria-label="Projects by technology">
             <Link className="tech-chip" href="/works?tech=nextdotjs">
-              <img src="/assets/nextdotjs.svg" width="21" height="21" alt="" />
+              <img
+                src="/assets/nextdotjs.svg"
+                width="21"
+                height="21"
+                alt="Next.js icon"
+                loading="lazy"
+                decoding="async"
+              />
               Next.js <small>5 projects</small>
             </Link>
             <Link className="tech-chip" href="/works?tech=react">
-              <img src="/assets/react.svg" width="21" height="21" alt="" />
+              <img
+                src="/assets/react.svg"
+                width="21"
+                height="21"
+                alt="React icon"
+                loading="lazy"
+                decoding="async"
+              />
               React <small>3 projects</small>
             </Link>
             <Link className="tech-chip" href="/works?tech=wordpress">
-              <img src="/assets/wordpress.svg" width="21" height="21" alt="" />
+              <img
+                src="/assets/wordpress.svg"
+                width="21"
+                height="21"
+                alt="WordPress icon"
+                loading="lazy"
+                decoding="async"
+              />
               WordPress <small>2 projects</small>
             </Link>
             <Link className="tech-chip" href="/works?tech=python">
-              <img src="/assets/python.svg" width="21" height="21" alt="" />
+              <img
+                src="/assets/python.svg"
+                width="21"
+                height="21"
+                alt="Python icon"
+                loading="lazy"
+                decoding="async"
+              />
               Python <small>2 projects</small>
             </Link>
             <Link className="tech-chip" href="/works?tech=langgraph">
-              <img src="/assets/langgraph.svg" width="21" height="21" alt="" />
+              <img
+                src="/assets/langgraph.svg"
+                width="21"
+                height="21"
+                alt="LangGraph icon"
+                loading="lazy"
+                decoding="async"
+              />
               LangGraph
             </Link>
             <Link className="tech-chip" href="/works?tech=shopify">
-              <img src="/assets/shopify.svg" width="21" height="21" alt="" />
+              <img
+                src="/assets/shopify.svg"
+                width="21"
+                height="21"
+                alt="Shopify icon"
+                loading="lazy"
+                decoding="async"
+              />
               Shopify
             </Link>
             <Link className="tech-chip" href="/works?tech=nodedotjs">
-              <img src="/assets/nodedotjs.svg" width="21" height="21" alt="" />
+              <img
+                src="/assets/nodedotjs.svg"
+                width="21"
+                height="21"
+                alt="Node.js icon"
+                loading="lazy"
+                decoding="async"
+              />
               Node.js <small>1 project</small>
             </Link>
             <Link className="tech-chip" href="/works?tech=mongodb">
-              <img src="/assets/mongodb.svg" width="21" height="21" alt="" />
+              <img
+                src="/assets/mongodb.svg"
+                width="21"
+                height="21"
+                alt="MongoDB icon"
+                loading="lazy"
+                decoding="async"
+              />
               MongoDB <small>3 projects</small>
             </Link>
           </nav>
@@ -285,7 +362,9 @@ export default function Page() {
                 <div className="service-phone">
                   <img
                     src="/assets/services/auto-skin-wraps-mobile.jpg"
-                    alt=""
+                    width="390"
+                    height="820"
+                    alt="Auto Skin Wraps mobile website view"
                     loading="lazy"
                     decoding="async"
                   />
@@ -293,6 +372,8 @@ export default function Page() {
                 <img
                   className="service-desktop"
                   src="/assets/work/auto-skin-wraps-detail-1.webp"
+                  width="486"
+                  height="3100"
                   alt="Auto Skin Wraps on mobile and desktop"
                   loading="lazy"
                   decoding="async"
@@ -306,7 +387,9 @@ export default function Page() {
                 <div className="service-phone">
                   <img
                     src="/assets/services/rudan-roofing-mobile.jpg"
-                    alt=""
+                    width="390"
+                    height="820"
+                    alt="Rudan Roofing mobile website view"
                     loading="lazy"
                     decoding="async"
                   />
@@ -314,6 +397,8 @@ export default function Page() {
                 <img
                   className="service-desktop"
                   src="/assets/work/rudan-roofing-detail-1.webp"
+                  width="802"
+                  height="3100"
                   alt="Rudan Roofing on mobile and desktop"
                   loading="lazy"
                   decoding="async"
@@ -327,7 +412,9 @@ export default function Page() {
                 <div className="service-phone">
                   <img
                     src="/assets/services/wombat-post-mobile.jpg"
-                    alt=""
+                    width="390"
+                    height="820"
+                    alt="The Wombat Post mobile website view"
                     loading="lazy"
                     decoding="async"
                   />
@@ -335,6 +422,8 @@ export default function Page() {
                 <img
                   className="service-desktop"
                   src="/assets/work/wombat-post-detail-2.webp"
+                  width="1200"
+                  height="1200"
                   alt="The Wombat Post on mobile and desktop"
                   loading="lazy"
                   decoding="async"
@@ -348,7 +437,9 @@ export default function Page() {
                 <div className="service-phone">
                   <img
                     src="/assets/services/ai-voice-agent-mobile.jpg"
-                    alt=""
+                    width="390"
+                    height="820"
+                    alt="Dutch AI Voice Agent mobile website view"
                     loading="lazy"
                     decoding="async"
                   />
@@ -356,6 +447,8 @@ export default function Page() {
                 <img
                   className="service-desktop"
                   src="/assets/work/ai-voice-agent-detail-1.webp"
+                  width="668"
+                  height="3100"
                   alt="Dutch AI Voice Agent on mobile and desktop"
                   loading="lazy"
                   decoding="async"
@@ -367,11 +460,20 @@ export default function Page() {
                 aria-hidden="true"
               >
                 <div className="service-phone commerce-phone">
-                  <img src="/assets/work/nextjs-commerce.webp" alt="" loading="lazy" decoding="async" />
+                  <img
+                    src="/assets/work/nextjs-commerce.webp"
+                    width="1260"
+                    height="1276"
+                    alt="Next.js Commerce mobile storefront view"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
                 <img
                   className="service-desktop"
                   src="/assets/work/nextjs-commerce.webp"
+                  width="1260"
+                  height="1276"
                   alt="Next.js Commerce on mobile and desktop"
                   loading="lazy"
                   decoding="async"
@@ -392,7 +494,9 @@ export default function Page() {
               <img
                 className="process-image"
                 src="/assets/process-discover.webp"
-                alt=""
+                width="1672"
+                height="941"
+                alt="Discovery call and project scoping session"
                 loading="lazy"
                 decoding="async"
               />
@@ -475,7 +579,9 @@ export default function Page() {
               <img
                 className="process-image"
                 src="/assets/process-launch.webp"
-                alt=""
+                width="1672"
+                height="941"
+                alt="Deploying and monitoring a launched web application"
                 loading="lazy"
                 decoding="async"
               />
@@ -540,7 +646,7 @@ export default function Page() {
                   className="text-link"
                   href="/assets/profile/Haseeb-Maqsood-CV.pdf?v=a7675e3c20"
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                 >
                   View in browser
                 </a>
@@ -624,11 +730,13 @@ export default function Page() {
                 src="/assets/writing/ai-agents.svg"
                 width="1200"
                 height="800"
-                alt=""
+                alt="Diagram illustrating the production AI agent loop: plan, act, observe, and reflect"
                 loading="lazy"
                 decoding="async"
               />
-              <p className="eyebrow">AI Engineering · Oct 12, 2026</p>
+              <p className="eyebrow">
+                AI Engineering · <time dateTime="2026-10-12">Oct 12, 2026</time>
+              </p>
               <h3>
                 <Link href="/writing/building-ai-agents-that-actually-ship">
                   Building AI Agents That Actually Ship
@@ -645,11 +753,13 @@ export default function Page() {
                 src="/assets/writing/nextjs-performance.svg"
                 width="1200"
                 height="800"
-                alt=""
+                alt="Illustration representing Next.js App Router streaming, Server Actions, and caching"
                 loading="lazy"
                 decoding="async"
               />
-              <p className="eyebrow">Web Performance · Sep 28, 2026</p>
+              <p className="eyebrow">
+                Web Performance · <time dateTime="2026-09-28">Sep 28, 2026</time>
+              </p>
               <h3>
                 <Link href="/writing/nextjs-in-production-streaming-and-server-actions">
                   Next.js In Production: Streaming, Server Actions And The Art Of Shipping Less
@@ -666,11 +776,13 @@ export default function Page() {
                 src="/assets/writing/mern-backend.svg"
                 width="1200"
                 height="800"
-                alt=""
+                alt="Architecture illustration of a layered MERN backend with routes, services, and data access"
                 loading="lazy"
                 decoding="async"
               />
-              <p className="eyebrow">Backend Engineering · Sep 05, 2026</p>
+              <p className="eyebrow">
+                Backend Engineering · <time dateTime="2026-09-05">Sep 05, 2026</time>
+              </p>
               <h3>
                 <Link href="/writing/designing-a-mern-backend-that-scales">
                   Designing A MERN Backend That Scales Without Surprise
@@ -755,7 +867,12 @@ export default function Page() {
               >
                 LinkedIn
               </a>
-              <a className="text-link" href="https://github.com/Haseeb467">
+              <a
+                className="text-link"
+                href="https://github.com/Haseeb467"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 GitHub
               </a>
             </div>

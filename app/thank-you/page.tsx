@@ -1,15 +1,12 @@
 import SitePage from "@/components/site-page";
 import ThankYou from "@/components/thank-you";
-export const metadata = {
+import { pageMetadata } from "@/lib/site";
+export const metadata = pageMetadata({
   title: "Thank you | Haseeb Maqsood",
   description: "What happens next after a project enquiry with Haseeb Maqsood.",
-  openGraph: {
-    type: "website",
-    title: "Thank you | Haseeb Maqsood",
-    description: "What happens next after a project enquiry with Haseeb Maqsood.",
-  },
+  path: "/thank-you",
   robots: { index: false, follow: false },
-};
+});
 export default function Page() {
   return (
     <SitePage className="contact-page thank-you-page">

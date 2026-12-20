@@ -8,7 +8,11 @@ const services = [
     title: "Websites",
     copy: "Responsive business websites, service pages and WordPress builds.",
     mobile: "/assets/work/auto-skin-wraps.webp",
+    mobileW: 1260,
+    mobileH: 1613,
     desktop: "/assets/work/auto-skin-wraps-detail-1.webp",
+    desktopW: 486,
+    desktopH: 3100,
     caption: "Auto Skin Wraps website",
     color: "#afc2bb",
   },
@@ -17,7 +21,11 @@ const services = [
     title: "Frontend development",
     copy: "Accessible interfaces built with React, Next.js and Tailwind CSS.",
     mobile: "/assets/work/clean-slate.webp",
+    mobileW: 1260,
+    mobileH: 1260,
     desktop: "/assets/work/clean-slate-detail-1.webp",
+    desktopW: 752,
+    desktopH: 3100,
     caption: "Clean Slate Co. website",
     color: "#b6d9d5",
   },
@@ -26,7 +34,11 @@ const services = [
     title: "Backend development",
     copy: "Application logic, data models and custom WordPress plugins.",
     mobile: "/assets/work/wombat-post.webp",
+    mobileW: 1260,
+    mobileH: 630,
     desktop: "/assets/work/wombat-post-detail-2.webp",
+    desktopW: 1200,
+    desktopH: 1200,
     caption: "The Wombat Post archive interface",
     color: "#a9bedf",
   },
@@ -35,7 +47,11 @@ const services = [
     title: "AI & API integration",
     copy: "Voice agents, chatbots and workflow integrations using OpenAI and Twilio.",
     mobile: "/assets/work/wispwish.webp",
+    mobileW: 1260,
+    mobileH: 1166,
     desktop: "/assets/work/wispwish-detail-1.webp",
+    desktopW: 1440,
+    desktopH: 1487,
     caption: "WispWish AI gifting platform",
     color: "#d4c4ed",
   },
@@ -44,7 +60,11 @@ const services = [
     title: "E-commerce",
     copy: "Product catalogues, carts and Stripe checkout flows.",
     mobile: "/assets/work/nextjs-commerce.webp",
+    mobileW: 1260,
+    mobileH: 1276,
     desktop: "/assets/work/nextjs-commerce.webp",
+    desktopW: 1260,
+    desktopH: 1276,
     caption: "Next.js Commerce storefront",
     color: "#a9c3e4",
   },
@@ -233,8 +253,23 @@ export default function Header() {
                         onFocus={() => preview(i)}
                       >
                         <span className="nav-service-thumb" style={{ backgroundColor: service.color }}>
-                          <img alt="" loading="lazy" src={service.desktop} />
-                          <img alt="" className="device-preview" loading="lazy" src={service.mobile} />
+                          <img
+                            alt={service.caption + " desktop preview"}
+                            width={service.desktopW}
+                            height={service.desktopH}
+                            loading="lazy"
+                            decoding="async"
+                            src={service.desktop}
+                          />
+                          <img
+                            alt={service.caption + " preview"}
+                            className="device-preview"
+                            width={service.mobileW}
+                            height={service.mobileH}
+                            loading="lazy"
+                            decoding="async"
+                            src={service.mobile}
+                          />
                         </span>
                         <span>
                           <strong>{service.title}</strong>
@@ -253,15 +288,20 @@ export default function Header() {
                       key={item.desktop}
                       src={item.desktop}
                       alt={item.caption}
-                      width="512"
-                      height="512"
+                      width={item.desktopW}
+                      height={item.desktopH}
+                      loading="lazy"
                       decoding="async"
                     />
                     <img
                       key={"mobile" + item.mobile}
                       className="device-preview"
                       src={item.mobile}
-                      alt=""
+                      alt={item.caption + " mobile preview"}
+                      width={item.mobileW}
+                      height={item.mobileH}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </figure>
                   <div className="nav-service-actions">

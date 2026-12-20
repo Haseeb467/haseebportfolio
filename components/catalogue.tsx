@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { mountPreview } from "@/lib/index-preview";
+import { IMAGE_DIMENSIONS } from "@/lib/site";
 const tiles = [
   {
     slug: "clean-slate",
@@ -216,7 +217,16 @@ export default function Catalogue() {
                   choose(f.id, view);
                 }}
               >
-                {f.image && <img src={f.image} width="21" height="21" alt="" />}
+                {f.image && (
+                  <img
+                    src={f.image}
+                    width="21"
+                    height="21"
+                    alt={f.title + " icon"}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
                 {f.title} <small>{f.id === "python" ? 2 : matching(f.id).length}</small>
               </a>
             ))}
@@ -281,7 +291,14 @@ export default function Catalogue() {
             >
               <div className="tile-cover">
                 <div className={t.scene}>
-                  <img src={t.image} alt="" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+                  <img
+                    src={t.image}
+                    width={IMAGE_DIMENSIONS[t.image]?.[0]}
+                    height={IMAGE_DIMENSIONS[t.image]?.[1]}
+                    alt={t.title + " project preview"}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                  />
                 </div>
               </div>
               <div className="tile-copy">

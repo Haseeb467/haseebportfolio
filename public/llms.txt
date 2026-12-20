@@ -1,0 +1,44 @@
+# Haseeb Maqsood — Full-Stack Developer & AI Engineer
+
+> Haseeb Maqsood is a full-stack developer and AI engineer based in Pakistan, working remotely worldwide. He builds web applications (React, Next.js, TypeScript, Node.js, MongoDB, WordPress), backend APIs, online stores (Stripe, Shopify), and production AI agents for voice and chat (Python, FastAPI, LangChain, LangGraph, OpenAI, Twilio).
+
+## Core Pages
+
+- [Home](https://haseebmaqsood.com/): Portfolio overview, selected work, services, 6-week process, résumé summary, writing, and FAQs.
+- [Works](https://haseebmaqsood.com/works): Catalogue of 13 portfolio case studies and 2 open-source Python projects on GitHub.
+- [Services](https://haseebmaqsood.com/services): Five core services (Web design, Frontend, Backend, AI & APIs, E-commerce) with deliverables, timelines, and quote FAQs.
+- [About](https://haseebmaqsood.com/about): Background, engineering standards, tech stack, and CV download.
+- [Contact](https://haseebmaqsood.com/contact): Project enquiry form and direct email contact.
+
+## Key Case Studies
+
+- [Auto Skin Wraps](https://haseebmaqsood.com/works/auto-skin-wraps): Next.js automotive styling website with dark finish gallery and quote flow.
+- [WispWish AI](https://haseebmaqsood.com/works/wispwish): Full-stack AI gifting platform (Node.js, OpenAI, React, MongoDB) generating poems, images, voices, and songs.
+- [The Wombat Post](https://haseebmaqsood.com/works/wombat-post): WordPress migration and two custom plugins for automated archiving and cross-site archive search.
+- [AI Voice Agent](https://haseebmaqsood.com/works/ai-voice-agent): Dutch-language phone voice assistant demo built with Next.js, OpenAI, Twilio, Bland AI, and MongoDB.
+- [SmartLedger](https://haseebmaqsood.com/works/smartledger): Conversational AI assistant (Next.js, OpenAI, MongoDB, TypeScript) logging expenses and reminders in one chat.
+- [Next.js Commerce](https://haseebmaqsood.com/works/nextjs-commerce): Full-stack e-commerce storefront with accounts, catalogue, cart, and Stripe checkout.
+- [Clean Slate Co.](https://haseebmaqsood.com/works/clean-slate): React, Vite, and Tailwind CSS cleaning services demo website.
+- [Rudan Roofing](https://haseebmaqsood.com/works/rudan-roofing): React metal roofing demo with panel comparisons and estimate requests.
+- [Doctor Website](https://haseebmaqsood.com/works/doctor-website): Next.js healthcare site (Vitalis Care) splitting patient and employer care journeys.
+- [Stone & Frame](https://haseebmaqsood.com/works/stone-and-frame): Responsive construction studio demo for homeowners and developers.
+- [Service Business](https://haseebmaqsood.com/works/service-business): Editable WordPress & Elementor cleaning business site.
+- [Real estate matching engine](https://haseebmaqsood.com/works/realstateback): Python backend matching sale and rental listings using images, descriptions, and structured attributes.
+- [AI chatbot](https://haseebmaqsood.com/works/class8agent): Python chatbot with FastAPI backend and Streamlit interface.
+
+## Technical Writing
+
+- [Building AI Agents That Actually Ship](https://haseebmaqsood.com/writing/building-ai-agents-that-actually-ship): Production agent loop, tool schemas, guardrails, and evals.
+- [Next.js In Production: Streaming, Server Actions And The Art Of Shipping Less JavaScript](https://haseebmaqsood.com/writing/nextjs-in-production-streaming-and-server-actions): App Router architecture, Suspense streaming, validated Server Actions, and caching.
+- [Designing A MERN Backend That Scales Without Surprise](https://haseebmaqsood.com/writing/designing-a-mern-backend-that-scales): Layering, MongoDB data modeling, Redis caching, queues, and observability.
+
+## Extended Context
+
+- [Full Reference (llms-full.txt)](https://haseebmaqsood.com/llms-full.txt): Complete factual profile, service breakdowns, all 15 projects, article summaries, and FAQs.
+
+## Contact & Profiles
+
+- Email: haseebdev786@gmail.com
+- LinkedIn: https://www.linkedin.com/in/haseeb-maqsood-48b47244b/
+- GitHub: https://github.com/Haseeb467
+- CV: https://haseebmaqsood.com/assets/profile/Haseeb-Maqsood-CV.pdf

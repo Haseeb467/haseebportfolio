@@ -61,6 +61,7 @@ function Footer({ home, privacy }: { home: boolean; privacy: boolean }) {
           </div>
           <nav aria-label="Site">
             <small>Site</small>
+            <Link href="/">Home</Link>
             <Link href="/works">Works</Link>
             <Link href="/about">About</Link>
             <Link href="/contact">Contact</Link>
@@ -82,7 +83,9 @@ function Footer({ home, privacy }: { home: boolean; privacy: boolean }) {
             >
               LinkedIn
             </a>
-            <a href="https://github.com/Haseeb467">GitHub</a>
+            <a href="https://github.com/Haseeb467" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
           </nav>
         </div>
         <div id="footer-name" className="footer-wordmark" aria-hidden="true">

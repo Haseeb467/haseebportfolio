@@ -1,0 +1,71 @@
+# Haseeb Maqsood — Full Knowledge Reference (llms-full.txt)
+
+Canonical site: https://haseebmaqsood.com
+Email: haseebdev786@gmail.com
+LinkedIn: https://www.linkedin.com/in/haseeb-maqsood-48b47244b/
+GitHub: https://github.com/Haseeb467
+Location: Pakistan (working remotely worldwide)
+Education: BSSE, Software Engineering — Virtual University of Pakistan
+
+## Summary
+
+Haseeb Maqsood is a full-stack developer and AI engineer. He designs and builds customer-facing web applications, backend APIs, databases, custom WordPress plugins, e-commerce storefronts, and AI agents (voice agents and chatbots) connected to business tools through APIs.
+
+### Experience
+- **AI Agent Developer (2024 – present)**: Builds voice agents and WhatsApp chatbots with LangChain and Twilio, connected to business tools via APIs.
+- **Freelance MERN Stack Developer (2023 – 2025)**: Built online stores, portfolio sites, and role-based live dashboards.
+
+### Core Technologies
+Next.js, React, TypeScript, Tailwind CSS, Node.js, MongoDB, Python, FastAPI, LangChain, LangGraph, OpenAI, Twilio, Bland AI, WordPress, Elementor, Stripe, Shopify, Figma, Framer, Wix Studio.
+
+## Services
+
+1. **Web design** (`https://haseebmaqsood.com/services#service-websites`): Business websites designed in Figma and built on WordPress or Next.js. Typical timing: Weeks 2 to 3 after discovery.
+2. **Frontend development** (`https://haseebmaqsood.com/services#service-frontend`): Accessible, responsive React, Next.js, and Tailwind CSS interfaces with loading/empty/error states and keyboard checks. Typical timing: Weeks 3 to 5.
+3. **Backend development** (`https://haseebmaqsood.com/services#service-backend`): Data models, validated APIs, authentication, search, pagination, custom WordPress plugins, scheduled tasks, and automated tests using Node.js, Python, MongoDB, and WordPress.
+4. **AI & APIs** (`https://haseebmaqsood.com/services#service-integration`): Voice and chat assistants grounded in business documents, calendar/booking tool integrations, confirmation steps, and human handoff using Python, LangGraph, OpenAI, and Twilio.
+5. **E-commerce** (`https://haseebmaqsood.com/services#service-motion`): Product catalogues, search, variants, shopping carts, Stripe or Shopify checkout, order confirmations, and refund testing.
+
+## Typical 6-Week Delivery Process
+
+1. **Discover (Week 1)**: Choose the first task to build and identify required data and tools.
+2. **Design (Weeks 2 to 3)**: Map screens and API calls, then review a clickable prototype together.
+3. **Build (Weeks 3 to 5)**: Connect frontend, database, and AI tools; test the complete workflow.
+4. **Launch & grow (Week 6)**: Deploy the app, verify errors and live forms, hand over documentation, and plan next release.
+
+## Portfolio Projects (13 Case Studies + 2 GitHub Python Projects)
+
+1. **Clean Slate Co.** (`https://haseebmaqsood.com/works/clean-slate`) — Demo | React, Vite, Tailwind CSS | Cleaning services demo for Austin homes and offices with service comparisons, before-and-after gallery, and 3-step booking guide. Live: https://cleaningsitedemo.vercel.app
+2. **Auto Skin Wraps** (`https://haseebmaqsood.com/works/auto-skin-wraps`) — Live site | Next.js, Tailwind CSS, Responsive UI | Dark-themed automotive styling site featuring 5 vehicle treatments, finish gallery, and quote flow. Live: https://autoskinwraps.com/
+3. **Doctor Website** (`https://haseebmaqsood.com/works/doctor-website`) — Demo | Next.js, Tailwind CSS, Responsive UI | Vitalis Care healthcare site with 2 separate paths into care (patients and employers). Live: https://doctor-website-beta-flame.vercel.app/
+4. **WispWish AI** (`https://haseebmaqsood.com/works/wispwish`) — Live site | Node.js, OpenAI, React, MongoDB | Full-stack personalised gifting platform generating 4 gift formats: poems, images, voices, and songs. Live: https://www.wispwish.com/
+5. **Service Business** (`https://haseebmaqsood.com/works/service-business`) — Live site | WordPress, Elementor | Editable cleaning business site with package comparison table and FAQs. Live: https://mediumaquamarine-yak-187193.hostingersite.com/
+6. **AI Voice Agent** (`https://haseebmaqsood.com/works/ai-voice-agent`) — Demo | Next.js, OpenAI, Twilio, Bland AI, MongoDB | Dutch-language phone voice assistant handling bookings and customer questions. Live: https://calling-agent-omega.vercel.app
+7. **SmartLedger** (`https://haseebmaqsood.com/works/smartledger`) — Project preview | Next.js, OpenAI, MongoDB, TypeScript | Single chat interface that interprets natural-language messages into expenses or reminders stored in MongoDB.
+8. **Rudan Roofing** (`https://haseebmaqsood.com/works/rudan-roofing`) — Demo | React, Tailwind CSS, Responsive UI | Metal roofing demo comparing 3 panel profiles with estimate requests for Canadian homeowners. Live: https://rudanroofingdemo.vercel.app/
+9. **Next.js Commerce** (`https://haseebmaqsood.com/works/nextjs-commerce`) — Video demo | Next.js, Stripe, TypeScript | Clothing storefront covering catalogue discovery, cart review, accounts, and Stripe checkout.
+10. **Stone & Frame** (`https://haseebmaqsood.com/works/stone-and-frame`) — Demo | Responsive web, UI design, Enquiry form | Construction studio demo serving homeowners and developers. Live: https://construction-demosite.vercel.app/
+11. **The Wombat Post** (`https://haseebmaqsood.com/works/wombat-post`) — Live site | WordPress, Archive search, Automation | Newspaper archive with 2 custom WordPress plugins: cross-site archive search and automated 6-month article migration. Live: https://thewombatpost.com.au/
+12. **Embeddable Chatbot SaaS** (`https://haseebmaqsood.com/works/chatbot-saas`) — Unreleased | SaaS, Chatbot, Embed code | Self-service tool letting website owners embed an AI chatbot with one snippet.
+13. **Web3 Crypto Platform** (`https://haseebmaqsood.com/works/web3-platform`) — Project preview | Web3, Market data, Custom payments | Platform combining market data, wallet transactions, and custom payment handling.
+14. **Real estate matching engine** (`https://haseebmaqsood.com/works/realstateback`) — GitHub | Python | Compares homes for sale with rental listings using photos, descriptions, and structured property details. Repo: https://github.com/Haseeb467/realstateback
+15. **AI chatbot** (`https://haseebmaqsood.com/works/class8agent`) — GitHub | Python, FastAPI, Streamlit | Separates conversation logic (FastAPI) from the browser UI (Streamlit). Repo: https://github.com/Haseeb467/class8agent
+
+## Technical Articles
+
+1. **Building AI Agents That Actually Ship** (Oct 12, 2026) — https://haseebmaqsood.com/writing/building-ai-agents-that-actually-ship
+   Treats production AI agents as bounded state machines with a plan–act–observe–reflect loop, strict Zod tool schemas, idempotent writes, tenant scoping, human approval checkpoints for destructive actions, spend caps, and replay evals.
+2. **Next.js In Production: Streaming, Server Actions And The Art Of Shipping Less JavaScript** (Sep 28, 2026) — https://haseebmaqsood.com/writing/nextjs-in-production-streaming-and-server-actions
+   Keeps page shells as Server Components, pushes interactivity into small client islands, streams slow sections with Suspense, validates and re-authorizes inside Server Actions, and tracks LCP, slowest query, and compressed JS bundle size.
+3. **Designing A MERN Backend That Scales Without Surprise** (Sep 05, 2026) — https://haseebmaqsood.com/writing/designing-a-mern-backend-that-scales
+   Separates routes, services, and data access layers; designs MongoDB schemas and indexes before endpoints; enforces documented TTLs/invalidations for Redis; pushes slow tasks to queues with retries; and instruments structured request-ID logging.
+
+## Frequently Asked Questions
+
+- **What kind of work do you do?** Web applications from interface to database, plus voice agents and chat assistants that use APIs to complete tasks.
+- **How do you approach a new project?** Pick one core task a user needs to complete, map screens/data/API calls, then decide where an AI agent adds value.
+- **Where can I see screenshots and demos?** In Works (`https://haseebmaqsood.com/works`). Entries marked Demo are demonstration sites; Embeddable Chatbot SaaS is unreleased.
+- **What can an AI agent do in my app?** Take phone enquiries, record expenses, set reminders, or update tools — with explicit tool permissions and confirmation rules.
+- **What goes into a quote?** Features, milestones, costs, and handover details; hosting and third-party usage fees (e.g. Twilio) are listed separately.
+- **Can you work with my existing site?** Yes — connecting forms to calendars, adding AI assistants, or building new APIs for existing apps.
+- **What happens after launch?** Walkthrough of the live project, access/documentation handover, and optional ongoing updates and support.

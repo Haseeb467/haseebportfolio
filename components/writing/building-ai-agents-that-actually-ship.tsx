@@ -17,7 +17,9 @@ export default function Article() {
         Back to writing
       </Link>
       <article>
-        <p className="eyebrow">Ai Engineering · Oct 12, 2026</p>
+        <p className="eyebrow">
+          AI Engineering · <time dateTime="2026-10-12">Oct 12, 2026</time>
+        </p>
         <h1>Building AI Agents That Actually Ship</h1>
         <p className="article-intro">
           Agent demos are easy. Production agents are an architecture problem. A practical breakdown of
@@ -28,9 +30,10 @@ export default function Article() {
         <img
           className="article-cover"
           src="/assets/writing/ai-agents.svg"
-          alt=""
+          alt="Diagram illustrating the production AI agent loop: plan, act, observe, and reflect"
           width="1200"
           height="800"
+          decoding="async"
         />
         <section>
           <h2>Most agent demos die in production</h2>

@@ -19,7 +19,9 @@ export default function Article() {
         Back to writing
       </Link>
       <article>
-        <p className="eyebrow">Web Performance · Sep 28, 2026</p>
+        <p className="eyebrow">
+          Web Performance · <time dateTime="2026-09-28">Sep 28, 2026</time>
+        </p>
         <h1>Next.js In Production: Streaming, Server Actions And The Art Of Shipping Less JavaScript</h1>
         <p className="article-intro">
           The App Router changed how we ship. Here is how I use streaming, Server Actions and caching in
@@ -29,9 +31,10 @@ export default function Article() {
         <img
           className="article-cover"
           src="/assets/writing/nextjs-performance.svg"
-          alt=""
+          alt="Illustration representing Next.js App Router streaming, Server Actions, and caching"
           width="1200"
           height="800"
+          decoding="async"
         />
         <section>
           <h2>The rendering trade-off nobody mentions</h2>

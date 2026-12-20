@@ -1,19 +1,19 @@
 import SitePage from "@/components/site-page";
+import JsonLd from "@/components/json-ld";
 import Link from "next/link";
-export const metadata = {
+import { aboutGraph } from "@/lib/seo";
+import { pageMetadata } from "@/lib/site";
+export const metadata = pageMetadata({
   title: "About | Haseeb Maqsood",
   description:
     "Meet Haseeb Maqsood, a full-stack developer and AI engineer building web apps, APIs, voice agents and chat assistants.",
-  openGraph: {
-    type: "website",
-    title: "About | Haseeb Maqsood",
-    description:
-      "Meet Haseeb Maqsood, a full-stack developer and AI engineer building web apps, APIs, voice agents and chat assistants.",
-  },
-};
+  path: "/about",
+  type: "profile",
+});
 export default function Page() {
   return (
     <SitePage className="about-page">
+      <JsonLd data={aboutGraph()} />
       <main id="main" className="inner-page section-wrap">
         <section className="about-lead" aria-labelledby="about-title">
           <h1 id="about-title">
@@ -172,12 +172,20 @@ export default function Page() {
           </div>
           <div className="about-shots">
             <figure data-reveal="">
-              <img loading="lazy" src="/assets/contact-notes.webp" alt="Sketching ideas in a notebook" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src="/assets/contact-notes.webp"
+                width="1122"
+                height="1402"
+                alt="Sketching ideas in a notebook"
+              />
               <figcaption>Mapping out the first screens on paper</figcaption>
             </figure>
             <figure data-reveal="">
               <img
                 loading="lazy"
+                decoding="async"
                 src="/assets/about-backend.webp"
                 width="1122"
                 height="1402"
@@ -188,7 +196,10 @@ export default function Page() {
             <figure data-reveal="">
               <img
                 loading="lazy"
+                decoding="async"
                 src="/assets/process-discover.webp"
+                width="1672"
+                height="941"
                 alt="Reviewing a project together at a desk"
               />
               <figcaption>Walking through the working app together</figcaption>

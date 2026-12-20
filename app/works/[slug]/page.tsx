@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SitePage from "@/components/site-page";
+import JsonLd from "@/components/json-ld";
 import { projects, type Project } from "@/lib/projects";
+import { projectGraph } from "@/lib/seo";
+import { IMAGE_DIMENSIONS, pageMetadata } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -13,10 +16,21 @@ async function getProject({ params }: Props) {
   if (!project) notFound();
   return project;
 }
+function dims(src: string) {
+  const pair = IMAGE_DIMENSIONS[src];
+  return pair ? { width: pair[0], height: pair[1] } : {};
+}
 export async function generateMetadata(props: Props) {
   const project = await getProject(props);
   const title = project.title + " | Haseeb Maqsood";
-  return { title, description: project.intro, openGraph: { title, description: project.intro } };
+  const imageSrc = asset(project);
+  const [width, height] = IMAGE_DIMENSIONS[imageSrc] ?? [1260, 1260];
+  return pageMetadata({
+    title,
+    description: project.intro,
+    path: `/works/${project.id}`,
+    image: { url: imageSrc, width, height, alt: `${project.title} project preview` },
+  });
 }
 
 function asset(project: Project, suffix = "") {
@@ -25,19 +39,26 @@ function asset(project: Project, suffix = "") {
 function titleSize(title: string) {
   return title.length > 22 ? "long" : title.length > 13 ? "medium" : "short";
 }
-function Phone({ item, detail = false, alt = "" }: { item: Project; detail?: boolean; alt?: string }) {
+function Phone({ item, detail = false, alt }: { item: Project; detail?: boolean; alt?: string }) {
   const src =
     (item.mobile === "service" ? "/assets/services/" : "/assets/work/") +
     item.id +
     (detail ? "-mobile-detail.jpg" : "-mobile.jpg");
   return (
     <span className="study-phone">
-      <img loading="lazy" src={src} alt={alt} />
+      <img
+        loading="lazy"
+        decoding="async"
+        src={src}
+        alt={alt || item.title + " mobile view"}
+        {...dims(src)}
+      />
     </span>
   );
 }
 function Scene({ item, kind }: { item: Project; kind: "hero" | "photo" | "next-scene" }) {
   const place = item.repo ? 4 + projects.filter((p) => p.repo).indexOf(item) : projects.indexOf(item);
+  const src = asset(item);
   return (
     <span className={"tile-cover study-" + kind}>
       <span
@@ -45,9 +66,11 @@ function Scene({ item, kind }: { item: Project; kind: "hero" | "photo" | "next-s
       >
         <img
           loading={kind === "hero" ? "eager" : "lazy"}
+          decoding="async"
           fetchPriority={kind === "hero" ? "high" : "auto"}
-          src={asset(item)}
-          alt={kind === "next-scene" ? "" : item.title + " project preview"}
+          src={src}
+          alt={item.title + " project preview"}
+          {...dims(src)}
         />
         {kind !== "photo" && item.mobile && <Phone item={item} />}
       </span>
@@ -70,13 +93,20 @@ function Browser({
       className="study-browser"
       href={src}
       target="_blank"
-      rel="noopener"
+      rel="noopener noreferrer"
       aria-label={"Open full image · " + alt}
     >
       <span className="study-bar" aria-hidden="true">
         <span>{host}</span>
       </span>
-      <img src={src} alt={alt} loading="lazy" style={{ objectPosition: "50% " + position + "%" }} />
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        {...dims(src)}
+        style={{ objectPosition: "50% " + position + "%" }}
+      />
     </a>
   );
 }
@@ -153,6 +183,7 @@ export default async function ProjectPage(props: Props) {
   const sections = p.sections?.slice(2) ?? [];
   return (
     <SitePage className="work-page study-page">
+      <JsonLd data={projectGraph(p, asset(p))} />
       <main
         id="main"
         className="inner-page section-wrap study"
@@ -206,7 +237,7 @@ export default async function ProjectPage(props: Props) {
                   className="text-link"
                   href={p.url || p.video || asset(p)}
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                 >
                   {p.url ? (p.repo ? "View repository" : host) : p.video ? "Open video" : "Open image"}
                 </a>
@@ -255,7 +286,7 @@ export default async function ProjectPage(props: Props) {
               <div>
                 {p.mobile && <p>Desktop and phone views from the project.</p>}
                 {p.url && (
-                  <a className="text-link" href={p.url} target="_blank" rel="noopener">
+                  <a className="text-link" href={p.url} target="_blank" rel="noopener noreferrer">
                     {p.repo ? "View source on GitHub" : "Visit " + host}
                   </a>
                 )}

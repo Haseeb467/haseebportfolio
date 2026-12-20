@@ -17,7 +17,9 @@ export default function Article() {
         Back to writing
       </Link>
       <article>
-        <p className="eyebrow">Backend Engineering · Sep 05, 2026</p>
+        <p className="eyebrow">
+          Backend Engineering · <time dateTime="2026-09-05">Sep 05, 2026</time>
+        </p>
         <h1>Designing A MERN Backend That Scales Without Surprise</h1>
         <p className="article-intro">
           The MERN stack is not the problem — unstructured code is. How I layer services, model data,
@@ -27,9 +29,10 @@ export default function Article() {
         <img
           className="article-cover"
           src="/assets/writing/mern-backend.svg"
-          alt=""
+          alt="Architecture illustration of a layered MERN backend with routes, services, and data access"
           width="1200"
           height="800"
+          decoding="async"
         />
         <section>
           <h2>The stack is not the problem</h2>

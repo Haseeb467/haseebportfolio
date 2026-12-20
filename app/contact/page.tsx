@@ -1,18 +1,18 @@
 import SitePage from "@/components/site-page";
 import EnquiryForm from "@/components/enquiry-form";
+import JsonLd from "@/components/json-ld";
 import { Words } from "@/components/words";
-export const metadata = {
+import { contactGraph } from "@/lib/seo";
+import { pageMetadata } from "@/lib/site";
+export const metadata = pageMetadata({
   title: "Contact | Haseeb Maqsood",
   description: "Contact Haseeb Maqsood about full-stack development, backend APIs or AI engineering.",
-  openGraph: {
-    type: "website",
-    title: "Contact | Haseeb Maqsood",
-    description: "Contact Haseeb Maqsood about full-stack development, backend APIs or AI engineering.",
-  },
-};
+  path: "/contact",
+});
 export default function Page() {
   return (
     <SitePage className="contact-page">
+      <JsonLd data={contactGraph()} />
       <main id="main" className="inner-page">
         <section className="section-wrap enquiry" aria-labelledby="enquiry-heading">
           <div className="contact-copy">
