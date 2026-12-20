@@ -4,6 +4,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://haseebmaqs
 );
 
 export const SITE_NAME = "Haseeb Maqsood";
+export const SITE_TITLE = "Haseeb Maqsood Portfolio | Full-Stack Developer & AI Engineer (Haseeb Dev)";
 export const SITE_ROLE = "Full-Stack Developer & AI Engineer";
 export const SITE_EMAIL = "haseebdev786@gmail.com";
 export const SITE_EMAIL_HREF =
@@ -11,7 +12,17 @@ export const SITE_EMAIL_HREF =
 export const SITE_COUNTRY = "Pakistan";
 export const SITE_LOCATION = "Working remotely worldwide";
 export const SITE_DESCRIPTION =
-  "Haseeb Maqsood is a full-stack developer and AI engineer building web apps, backend APIs and AI agents for voice and chat.";
+  "Official portfolio of Haseeb Maqsood (Haseeb Dev) — Full-Stack Developer & AI Engineer building React and Next.js web apps, backend APIs, online stores, and AI agents for voice and chat.";
+export const SITE_ALIASES = [
+  "Haseeb Maqsood Portfolio",
+  "Haseeb Maqsood",
+  "Haseeb Dev",
+  "haseebdev",
+  "Haseeb Portfolio",
+  "Maqsood Portfolio",
+  "Haseeb",
+  "Maqsood",
+];
 export const DEFAULT_OG_IMAGE = {
   url: "/assets/about-sample-2.webp",
   width: 1672,
@@ -309,7 +320,7 @@ export function pageMetadata({
     openGraph: {
       type,
       url,
-      siteName: SITE_NAME,
+      siteName: "Haseeb Maqsood Portfolio",
       locale: "en_US",
       title,
       description,

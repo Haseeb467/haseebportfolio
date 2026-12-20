@@ -4,9 +4,9 @@ import JsonLd from "@/components/json-ld";
 import Link from "next/link";
 import { Words } from "@/components/words";
 import { homeGraph } from "@/lib/seo";
-import { HOME_FAQS, SITE_DESCRIPTION, pageMetadata } from "@/lib/site";
+import { HOME_FAQS, SITE_DESCRIPTION, SITE_TITLE, pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata({
-  title: "Haseeb Maqsood | Full-Stack Developer & AI Engineer",
+  title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   path: "/",
 });
@@ -33,7 +33,7 @@ export default function Page() {
               <h1
                 className="hero-title"
                 id="hero-title"
-                aria-label="Haseeb Maqsood, full-stack developer and AI engineer"
+                aria-label="Haseeb Maqsood Portfolio — Full-Stack Developer and AI Engineer (Haseeb Dev)"
               >
                 <span aria-hidden="true">H</span>
                 <span aria-hidden="true">A</span>

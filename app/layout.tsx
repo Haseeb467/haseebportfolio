@@ -2,8 +2,10 @@ import RouteEffects from "@/components/route-effects";
 import type { Metadata, Viewport } from "next";
 import {
   DEFAULT_OG_IMAGE,
+  SITE_ALIASES,
   SITE_DESCRIPTION,
   SITE_NAME,
+  SITE_TITLE,
   SITE_URL,
   SOCIAL_LINKS,
 } from "@/lib/site";
@@ -19,17 +21,17 @@ import "@/styles/work-scroll.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | Full-Stack Developer & AI Engineer`,
+    default: SITE_TITLE,
     template: `%s`,
   },
   description: SITE_DESCRIPTION,
-  applicationName: SITE_NAME,
+  applicationName: "Haseeb Maqsood Portfolio",
   authors: [{ name: SITE_NAME, url: SOCIAL_LINKS.linkedin }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: "technology",
   keywords: [
-    "Haseeb Maqsood",
+    ...SITE_ALIASES,
     "Full-Stack Developer",
     "AI Engineer",
     "AI Agent Developer",
@@ -47,14 +49,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: SITE_NAME,
-    title: `${SITE_NAME} | Full-Stack Developer & AI Engineer`,
+    siteName: "Haseeb Maqsood Portfolio",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} | Full-Stack Developer & AI Engineer`,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE.url],
   },

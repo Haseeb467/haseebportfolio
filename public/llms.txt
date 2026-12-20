@@ -1,6 +1,13 @@
-# Haseeb Maqsood — Full-Stack Developer & AI Engineer
+# Haseeb Maqsood Portfolio — Full-Stack Developer & AI Engineer (Haseeb Dev)
 
-> Haseeb Maqsood is a full-stack developer and AI engineer based in Pakistan, working remotely worldwide. He builds web applications (React, Next.js, TypeScript, Node.js, MongoDB, WordPress), backend APIs, online stores (Stripe, Shopify), and production AI agents for voice and chat (Python, FastAPI, LangChain, LangGraph, OpenAI, Twilio).
+> Official portfolio of Haseeb Maqsood (also searched as Haseeb, Maqsood, Haseeb Dev, haseebdev, Haseeb Portfolio, Maqsood Portfolio, and Haseeb Maqsood Portfolio). He is a full-stack developer and AI engineer based in Pakistan, working remotely worldwide, building web applications (React, Next.js, TypeScript, Node.js, MongoDB, WordPress), backend APIs, online stores (Stripe, Shopify), and production AI agents for voice and chat (Python, FastAPI, LangChain, LangGraph, OpenAI, Twilio).
+
+## Entity & Brand Identifiers
+
+- Primary Name: Haseeb Maqsood
+- Also Known As: Haseeb Dev, haseebdev, Haseeb, Maqsood
+- Site Name: Haseeb Maqsood Portfolio (Haseeb Portfolio / Maqsood Portfolio)
+- Official Website: https://haseebmaqsood.com/
 
 ## Core Pages
 
